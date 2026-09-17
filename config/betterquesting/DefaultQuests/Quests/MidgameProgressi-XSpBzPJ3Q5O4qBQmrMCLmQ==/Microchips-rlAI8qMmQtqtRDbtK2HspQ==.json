@@ -17,7 +17,7 @@
         "id:8": "minecraft:stick"
       },
       "countAsQuest:1": 1,
-      "desc:8": "§6Microchips §rare an important component made from Silicon. They are §rused for §bIntegrated Circuits§r and a wide variety of recipes, like for crafting the §eM1TTY §rsuit.",
+      "desc:8": "Microchips are an integral part of all the circuits you will be making from now on, namely the §2Integrated Circuit Board§r and the §4Military Grade Circuit Board§r.\n\nYou will need a §c§lLOT§r of them going forward, especially if you\u0027re planning to make a [quest]Bedrock Ore Processing[/quest] setup, so it is §ohighly§r reccomended that you automate silicon from sand (automate cobblestone using the [quest]Chemical Plant[/quest] recipe, then crush it twice to get sand).",
       "globalShare:1": 0,
       "icon:10": {
         "Count:3": 1,
@@ -57,24 +57,5 @@
   "questIDHigh:4": -5886194874760936742,
   "questIDLow:4": -5961579614468707163,
   "rewards:9": {},
-  "tasks:9": {
-    "0:10": {
-      "autoConsume:1": 0,
-      "consume:1": 0,
-      "groupDetect:1": 0,
-      "ignoreNBT:1": 1,
-      "index:3": 0,
-      "partialMatch:1": 1,
-      "requireOnlyOneItem:1": 0,
-      "requiredItems:9": {
-        "0:10": {
-          "Count:3": 1,
-          "Damage:2": 6,
-          "OreDict:8": "",
-          "id:8": "hbm:item.circuit"
-        }
-      },
-      "taskID:8": "bq_standard:retrieval"
-    }
-  }
+  "tasks:9": {}
 }

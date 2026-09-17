@@ -17,7 +17,7 @@
         "id:8": "minecraft:stick"
       },
       "countAsQuest:1": 1,
-      "desc:8": "NTM, unlike other tech mods, has a wide array of§9 structures §rfor you to explore, containing loot like§6 guns§r,§c ammo§r, §amachine parts§r, §4circuit parts§r, and even §3nuclear weapons§r.\n\nStructures also have locked safes and hidden loot in them, so be on the lookout for those!\n\nYou should also probably get a crowbar, as there are an abundance of §3crates§r within these structures containing even more loot.",
+      "desc:8": "NTM, unlike other tech mods, has a wide array of§9 structures §rfor you to explore, containing loot like§6 guns§r,§c ammo§r, §amachine parts§r, §4circuit parts§r, and even §3nuclear weapons§r.\n\nStructures also have locked safes and hidden loot in them, so be on the lookout for those!\n\nYou should also probably get a [quest]Crowbar[/quest], as there are an abundance of §3[quest]Crates[/quest]§r within these structures containing even more loot.",
       "globalShare:1": 0,
       "icon:10": {
         "Count:3": 1,
