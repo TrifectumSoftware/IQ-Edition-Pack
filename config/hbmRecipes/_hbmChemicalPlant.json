@@ -100,6 +100,20 @@
       "power": 100
     },
     {
+      "name": "chem.sulfuricacidalt",
+      "inputFluid": [
+        ["SULFUR_DIOXIDE",1000],
+        ["OXYGEN",5000]
+      ],
+      "outputFluid": [
+        ["SULFURIC_ACID",1000]
+      ],
+      "duration": 20,
+      "power": 400,
+      "icon": ["hbm:item.gas_full",1,266],
+      "named": true
+    },
+    {
       "name": "chem.ethanol",
       "inputItem": [
         ["item","minecraft:sugar",10]
@@ -1531,7 +1545,7 @@
       ],
       "duration": 40,
       "power": 100,
-      "icon": ["hbm:item.fluid_barrel_full",1,227],
+      "icon": ["hbm:item.fluid_barrel_full",1,228],
       "named": true
     },
     {
@@ -1546,7 +1560,7 @@
       ],
       "duration": 120,
       "power": 200,
-      "icon": ["hbm:item.fluid_barrel_full",1,228],
+      "icon": ["hbm:item.fluid_barrel_full",1,229],
       "named": true
     },
     {
@@ -1561,7 +1575,7 @@
       ],
       "duration": 300,
       "power": 1000,
-      "icon": ["hbm:item.fluid_icon",1,256],
+      "icon": ["hbm:item.fluid_icon",1,257],
       "named": true
     },
     {
@@ -1578,7 +1592,7 @@
       ],
       "duration": 200,
       "power": 1000,
-      "icon": ["hbm:item.fluid_icon",1,262]
+      "icon": ["hbm:item.fluid_icon",1,263]
     },
     {
       "name": "chem.diluted_buurmic_acid",
@@ -1591,7 +1605,7 @@
       ],
       "duration": 100,
       "power": 500,
-      "icon": ["hbm:item.fluid_icon",1,263]
+      "icon": ["hbm:item.fluid_icon",1,264]
     },
     {
       "name": "chem.buurmium_piss_duplication",
@@ -1605,7 +1619,7 @@
       ],
       "duration": 100,
       "power": 2500,
-      "icon": ["hbm:item.fluid_icon",1,256]
+      "icon": ["hbm:item.fluid_icon",1,257]
     }
   ]
 }

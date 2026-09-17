@@ -17,18 +17,18 @@
         "id:8": "minecraft:stick"
       },
       "countAsQuest:1": 1,
-      "desc:8": "§cNether Satan\u0027s Bloo§r§cd§r processing gives you many rewards, but Dew of the Garden is a strong acid is possibly one of the best ones.\n\n§6Dew of the Garden§r allows you to double your output from Milgrade circuit soldering.",
+      "desc:8": "No Description",
       "globalShare:1": 0,
       "icon:10": {
         "Count:3": 1,
-        "Damage:2": 248,
+        "Damage:2": 0,
         "OreDict:8": "",
-        "id:8": "hbm:item.fluid_icon"
+        "id:8": "hbm:tile.launch_pad_large"
       },
       "isMain:1": 0,
       "isSilent:1": 0,
       "lockedProgress:1": 0,
-      "name:8": "Dew of the Garden",
+      "name:8": "New Quest",
       "notification_duration:5": -1.0,
       "notification_effect:3": -1,
       "notification_fade_in:5": -1.0,
@@ -54,13 +54,8 @@
       "visibility:8": "NORMAL"
     }
   },
-  "questIDHigh:4": -8338787978392419982,
-  "questIDLow:4": -4614943573643395299,
+  "questIDHigh:4": -4633362773053455920,
+  "questIDLow:4": -8617131097821248675,
   "rewards:9": {},
-  "tasks:9": {
-    "0:10": {
-      "index:3": 0,
-      "taskID:8": "bq_standard:checkbox"
-    }
-  }
+  "tasks:9": {}
 }

@@ -1,10 +1,10 @@
 {
   "recipes": [
     {
-      "input": "DIESEL_CRACK",
+      "input": "CCL",
       "hydrogen": ["HYDROGEN",10,1],
-      "output1": ["DIESEL",80],
-      "output2": ["SOURGAS",30]
+      "output1": ["CHLOROMETHANE",80],
+      "output2": ["HCL",20]
     },
     {
       "input": "CRACKOIL",
@@ -13,10 +13,22 @@
       "output2": ["SOURGAS",15]
     },
     {
-      "input": "CCL",
+      "input": "DIESEL_CRACK_REFORM",
       "hydrogen": ["HYDROGEN",10,1],
-      "output1": ["CHLOROMETHANE",80],
-      "output2": ["HCL",20]
+      "output1": ["DIESEL_REFORM",80],
+      "output2": ["SOURGAS",30]
+    },
+    {
+      "input": "CHLOROETHANE",
+      "hydrogen": ["HYDROGEN",10,1],
+      "output1": ["VINYL",50],
+      "output2": ["CHLORINE",20]
+    },
+    {
+      "input": "DIESEL_CRACK",
+      "hydrogen": ["HYDROGEN",10,1],
+      "output1": ["DIESEL",80],
+      "output2": ["SOURGAS",30]
     },
     {
       "input": "GAS",
@@ -41,18 +53,6 @@
       "hydrogen": ["HYDROGEN",5,1],
       "output1": ["OIL_DS",90],
       "output2": ["SOURGAS",15]
-    },
-    {
-      "input": "CHLOROETHANE",
-      "hydrogen": ["HYDROGEN",10,1],
-      "output1": ["VINYL",50],
-      "output2": ["CHLORINE",20]
-    },
-    {
-      "input": "DIESEL_CRACK_REFORM",
-      "hydrogen": ["HYDROGEN",10,1],
-      "output1": ["DIESEL_REFORM",80],
-      "output2": ["SOURGAS",30]
     }
   ]
 }

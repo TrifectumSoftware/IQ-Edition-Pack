@@ -43,6 +43,25 @@
       "duration": 40,
       "power": 5000,
       "nameWrapper": "sludge.concrete_recycling"
+    },
+    {
+      "name": "sludge.iron_crystal",
+      "inputItem": [
+        ["item","hbm:tile.block_crystal",1,1]
+      ],
+      "inputFluid": [
+        ["SULFURIC_ACID",1000]
+      ],
+      "outputItem": [
+        ["single",["hbm:item.powder_iron",32]]
+      ],
+      "outputFluid": [
+        ["SULFUR_DIOXIDE",1000],
+        ["SODIUM_METAVANADATE",100]
+      ],
+      "duration": 100,
+      "power": 20000,
+      "nameWrapper": "sludge.iron_crystal"
     }
   ]
 }

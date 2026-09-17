@@ -96,6 +96,16 @@
       "steam": 300
     },
     {
+      "inputs": [
+        ["dict","ingotDuraSteel"],
+        ["dict","dustVanadium"],
+        ["dict","dustBorax"]
+      ],
+      "output": ["Saturnite",144],
+      "duration": 200,
+      "steam": 400
+    },
+    {
       "inputs": [],
       "fluid": ["SODIUM_ALUMINATE",150],
       "output": ["Aluminum",144],

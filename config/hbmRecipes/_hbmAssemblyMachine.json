@@ -9101,7 +9101,7 @@
         ["NUTRIENT_SLOP",32000]
       ],
       "outputItem": [
-        ["single",["hbm:item.fluid_pack_full",1,227]]
+        ["single",["hbm:item.fluid_pack_full",1,228]]
       ],
       "duration": 40,
       "power": 100
@@ -9109,7 +9109,7 @@
     {
       "name": "ass.unpackagehbmfluid.nutrient_slop",
       "inputItem": [
-        ["item","hbm:item.fluid_pack_full",1,227]
+        ["item","hbm:item.fluid_pack_full",1,228]
       ],
       "outputItem": [
         ["single",["hbm:item.fluid_pack_empty"]]
@@ -9119,7 +9119,7 @@
       ],
       "duration": 40,
       "power": 100,
-      "icon": ["hbm:item.fluid_icon",1,227,"{fill:32000,pressure:0}"]
+      "icon": ["hbm:item.fluid_icon",1,228,"{fill:32000,pressure:0}"]
     },
     {
       "name": "ass.packagehbmfluid.tamslop",
@@ -9130,7 +9130,7 @@
         ["TAMSLOP",32000]
       ],
       "outputItem": [
-        ["single",["hbm:item.fluid_pack_full",1,228]]
+        ["single",["hbm:item.fluid_pack_full",1,229]]
       ],
       "duration": 40,
       "power": 100
@@ -9138,7 +9138,7 @@
     {
       "name": "ass.unpackagehbmfluid.tamslop",
       "inputItem": [
-        ["item","hbm:item.fluid_pack_full",1,228]
+        ["item","hbm:item.fluid_pack_full",1,229]
       ],
       "outputItem": [
         ["single",["hbm:item.fluid_pack_empty"]]
@@ -9148,7 +9148,7 @@
       ],
       "duration": 40,
       "power": 100,
-      "icon": ["hbm:item.fluid_icon",1,228,"{fill:32000,pressure:0}"]
+      "icon": ["hbm:item.fluid_icon",1,229,"{fill:32000,pressure:0}"]
     },
     {
       "name": "ass.packagehbmfluid.iongel",
@@ -9594,7 +9594,7 @@
         ["NETHERAIR",32000]
       ],
       "outputItem": [
-        ["single",["hbm:item.fluid_pack_full",1,232]]
+        ["single",["hbm:item.fluid_pack_full",1,233]]
       ],
       "duration": 40,
       "power": 100
@@ -9602,7 +9602,7 @@
     {
       "name": "ass.unpackagehbmfluid.netherair",
       "inputItem": [
-        ["item","hbm:item.fluid_pack_full",1,232]
+        ["item","hbm:item.fluid_pack_full",1,233]
       ],
       "outputItem": [
         ["single",["hbm:item.fluid_pack_empty"]]
@@ -9612,7 +9612,7 @@
       ],
       "duration": 40,
       "power": 100,
-      "icon": ["hbm:item.fluid_icon",1,232,"{fill:32000,pressure:0}"]
+      "icon": ["hbm:item.fluid_icon",1,233,"{fill:32000,pressure:0}"]
     },
     {
       "name": "ass.packagehbmfluid.dunaair",
@@ -11189,7 +11189,7 @@
         ["BLOATMUSK",32000]
       ],
       "outputItem": [
-        ["single",["hbm:item.fluid_pack_full",1,235]]
+        ["single",["hbm:item.fluid_pack_full",1,236]]
       ],
       "duration": 40,
       "power": 100
@@ -11197,7 +11197,7 @@
     {
       "name": "ass.unpackagehbmfluid.bloatmusk",
       "inputItem": [
-        ["item","hbm:item.fluid_pack_full",1,235]
+        ["item","hbm:item.fluid_pack_full",1,236]
       ],
       "outputItem": [
         ["single",["hbm:item.fluid_pack_empty"]]
@@ -11207,7 +11207,7 @@
       ],
       "duration": 40,
       "power": 100,
-      "icon": ["hbm:item.fluid_icon",1,235,"{fill:32000,pressure:0}"]
+      "icon": ["hbm:item.fluid_icon",1,236,"{fill:32000,pressure:0}"]
     },
     {
       "name": "ass.packagehbmfluid.musty_bloatmusk",
@@ -11218,7 +11218,7 @@
         ["MUSTY_BLOATMUSK",32000]
       ],
       "outputItem": [
-        ["single",["hbm:item.fluid_pack_full",1,234]]
+        ["single",["hbm:item.fluid_pack_full",1,235]]
       ],
       "duration": 40,
       "power": 100
@@ -11226,7 +11226,7 @@
     {
       "name": "ass.unpackagehbmfluid.musty_bloatmusk",
       "inputItem": [
-        ["item","hbm:item.fluid_pack_full",1,234]
+        ["item","hbm:item.fluid_pack_full",1,235]
       ],
       "outputItem": [
         ["single",["hbm:item.fluid_pack_empty"]]
@@ -11236,7 +11236,7 @@
       ],
       "duration": 40,
       "power": 100,
-      "icon": ["hbm:item.fluid_icon",1,234,"{fill:32000,pressure:0}"]
+      "icon": ["hbm:item.fluid_icon",1,235,"{fill:32000,pressure:0}"]
     },
     {
       "name": "ass.packagehbmfluid.burning_bloatmusk",
@@ -11247,7 +11247,7 @@
         ["BURNING_BLOATMUSK",32000]
       ],
       "outputItem": [
-        ["single",["hbm:item.fluid_pack_full",1,233]]
+        ["single",["hbm:item.fluid_pack_full",1,234]]
       ],
       "duration": 40,
       "power": 100
@@ -11255,7 +11255,7 @@
     {
       "name": "ass.unpackagehbmfluid.burning_bloatmusk",
       "inputItem": [
-        ["item","hbm:item.fluid_pack_full",1,233]
+        ["item","hbm:item.fluid_pack_full",1,234]
       ],
       "outputItem": [
         ["single",["hbm:item.fluid_pack_empty"]]
@@ -11265,7 +11265,7 @@
       ],
       "duration": 40,
       "power": 100,
-      "icon": ["hbm:item.fluid_icon",1,233,"{fill:32000,pressure:0}"]
+      "icon": ["hbm:item.fluid_icon",1,234,"{fill:32000,pressure:0}"]
     },
     {
       "name": "ass.packagehbmfluid.musky_pheromone",
@@ -11276,7 +11276,7 @@
         ["MUSKY_PHEROMONE",32000]
       ],
       "outputItem": [
-        ["single",["hbm:item.fluid_pack_full",1,236]]
+        ["single",["hbm:item.fluid_pack_full",1,237]]
       ],
       "duration": 40,
       "power": 100
@@ -11284,7 +11284,7 @@
     {
       "name": "ass.unpackagehbmfluid.musky_pheromone",
       "inputItem": [
-        ["item","hbm:item.fluid_pack_full",1,236]
+        ["item","hbm:item.fluid_pack_full",1,237]
       ],
       "outputItem": [
         ["single",["hbm:item.fluid_pack_empty"]]
@@ -11294,7 +11294,7 @@
       ],
       "duration": 40,
       "power": 100,
-      "icon": ["hbm:item.fluid_icon",1,236,"{fill:32000,pressure:0}"]
+      "icon": ["hbm:item.fluid_icon",1,237,"{fill:32000,pressure:0}"]
     },
     {
       "name": "ass.packagehbmfluid.satans_blood",
@@ -11305,7 +11305,7 @@
         ["SATANS_BLOOD",32000]
       ],
       "outputItem": [
-        ["single",["hbm:item.fluid_pack_full",1,239]]
+        ["single",["hbm:item.fluid_pack_full",1,240]]
       ],
       "duration": 40,
       "power": 100
@@ -11313,7 +11313,7 @@
     {
       "name": "ass.unpackagehbmfluid.satans_blood",
       "inputItem": [
-        ["item","hbm:item.fluid_pack_full",1,239]
+        ["item","hbm:item.fluid_pack_full",1,240]
       ],
       "outputItem": [
         ["single",["hbm:item.fluid_pack_empty"]]
@@ -11323,7 +11323,7 @@
       ],
       "duration": 40,
       "power": 100,
-      "icon": ["hbm:item.fluid_icon",1,239,"{fill:32000,pressure:0}"]
+      "icon": ["hbm:item.fluid_icon",1,240,"{fill:32000,pressure:0}"]
     },
     {
       "name": "ass.packagehbmfluid.curdling_blood",
@@ -11334,7 +11334,7 @@
         ["CURDLING_BLOOD",32000]
       ],
       "outputItem": [
-        ["single",["hbm:item.fluid_pack_full",1,238]]
+        ["single",["hbm:item.fluid_pack_full",1,239]]
       ],
       "duration": 40,
       "power": 100
@@ -11342,7 +11342,7 @@
     {
       "name": "ass.unpackagehbmfluid.curdling_blood",
       "inputItem": [
-        ["item","hbm:item.fluid_pack_full",1,238]
+        ["item","hbm:item.fluid_pack_full",1,239]
       ],
       "outputItem": [
         ["single",["hbm:item.fluid_pack_empty"]]
@@ -11352,7 +11352,7 @@
       ],
       "duration": 40,
       "power": 100,
-      "icon": ["hbm:item.fluid_icon",1,238,"{fill:32000,pressure:0}"]
+      "icon": ["hbm:item.fluid_icon",1,239,"{fill:32000,pressure:0}"]
     },
     {
       "name": "ass.packagehbmfluid.curdling_blood_hot",
@@ -11363,7 +11363,7 @@
         ["CURDLING_BLOOD_HOT",32000]
       ],
       "outputItem": [
-        ["single",["hbm:item.fluid_pack_full",1,237]]
+        ["single",["hbm:item.fluid_pack_full",1,238]]
       ],
       "duration": 40,
       "power": 100
@@ -11371,7 +11371,7 @@
     {
       "name": "ass.unpackagehbmfluid.curdling_blood_hot",
       "inputItem": [
-        ["item","hbm:item.fluid_pack_full",1,237]
+        ["item","hbm:item.fluid_pack_full",1,238]
       ],
       "outputItem": [
         ["single",["hbm:item.fluid_pack_empty"]]
@@ -11381,7 +11381,7 @@
       ],
       "duration": 40,
       "power": 100,
-      "icon": ["hbm:item.fluid_icon",1,237,"{fill:32000,pressure:0}"]
+      "icon": ["hbm:item.fluid_icon",1,238,"{fill:32000,pressure:0}"]
     },
     {
       "name": "ass.packagehbmfluid.wormwood",
@@ -11392,7 +11392,7 @@
         ["WORMWOOD",32000]
       ],
       "outputItem": [
-        ["single",["hbm:item.fluid_pack_full",1,240]]
+        ["single",["hbm:item.fluid_pack_full",1,241]]
       ],
       "duration": 40,
       "power": 100
@@ -11400,7 +11400,7 @@
     {
       "name": "ass.unpackagehbmfluid.wormwood",
       "inputItem": [
-        ["item","hbm:item.fluid_pack_full",1,240]
+        ["item","hbm:item.fluid_pack_full",1,241]
       ],
       "outputItem": [
         ["single",["hbm:item.fluid_pack_empty"]]
@@ -11410,7 +11410,7 @@
       ],
       "duration": 40,
       "power": 100,
-      "icon": ["hbm:item.fluid_icon",1,240,"{fill:32000,pressure:0}"]
+      "icon": ["hbm:item.fluid_icon",1,241,"{fill:32000,pressure:0}"]
     },
     {
       "name": "ass.packagehbmfluid.brimstone",
@@ -11421,7 +11421,7 @@
         ["BRIMSTONE",32000]
       ],
       "outputItem": [
-        ["single",["hbm:item.fluid_pack_full",1,241]]
+        ["single",["hbm:item.fluid_pack_full",1,242]]
       ],
       "duration": 40,
       "power": 100
@@ -11429,7 +11429,7 @@
     {
       "name": "ass.unpackagehbmfluid.brimstone",
       "inputItem": [
-        ["item","hbm:item.fluid_pack_full",1,241]
+        ["item","hbm:item.fluid_pack_full",1,242]
       ],
       "outputItem": [
         ["single",["hbm:item.fluid_pack_empty"]]
@@ -11439,7 +11439,7 @@
       ],
       "duration": 40,
       "power": 100,
-      "icon": ["hbm:item.fluid_icon",1,241,"{fill:32000,pressure:0}"]
+      "icon": ["hbm:item.fluid_icon",1,242,"{fill:32000,pressure:0}"]
     },
     {
       "name": "ass.packagehbmfluid.verdigris",
@@ -11450,7 +11450,7 @@
         ["VERDIGRIS",32000]
       ],
       "outputItem": [
-        ["single",["hbm:item.fluid_pack_full",1,242]]
+        ["single",["hbm:item.fluid_pack_full",1,243]]
       ],
       "duration": 40,
       "power": 100
@@ -11458,7 +11458,7 @@
     {
       "name": "ass.unpackagehbmfluid.verdigris",
       "inputItem": [
-        ["item","hbm:item.fluid_pack_full",1,242]
+        ["item","hbm:item.fluid_pack_full",1,243]
       ],
       "outputItem": [
         ["single",["hbm:item.fluid_pack_empty"]]
@@ -11468,7 +11468,7 @@
       ],
       "duration": 40,
       "power": 100,
-      "icon": ["hbm:item.fluid_icon",1,242,"{fill:32000,pressure:0}"]
+      "icon": ["hbm:item.fluid_icon",1,243,"{fill:32000,pressure:0}"]
     },
     {
       "name": "ass.packagehbmfluid.gall",
@@ -11479,7 +11479,7 @@
         ["GALL",32000]
       ],
       "outputItem": [
-        ["single",["hbm:item.fluid_pack_full",1,243]]
+        ["single",["hbm:item.fluid_pack_full",1,244]]
       ],
       "duration": 40,
       "power": 100
@@ -11487,7 +11487,7 @@
     {
       "name": "ass.unpackagehbmfluid.gall",
       "inputItem": [
-        ["item","hbm:item.fluid_pack_full",1,243]
+        ["item","hbm:item.fluid_pack_full",1,244]
       ],
       "outputItem": [
         ["single",["hbm:item.fluid_pack_empty"]]
@@ -11497,7 +11497,7 @@
       ],
       "duration": 40,
       "power": 100,
-      "icon": ["hbm:item.fluid_icon",1,243,"{fill:32000,pressure:0}"]
+      "icon": ["hbm:item.fluid_icon",1,244,"{fill:32000,pressure:0}"]
     },
     {
       "name": "ass.packagehbmfluid.brimtumen",
@@ -11508,7 +11508,7 @@
         ["BRIMTUMEN",32000]
       ],
       "outputItem": [
-        ["single",["hbm:item.fluid_pack_full",1,244]]
+        ["single",["hbm:item.fluid_pack_full",1,245]]
       ],
       "duration": 40,
       "power": 100
@@ -11516,7 +11516,7 @@
     {
       "name": "ass.unpackagehbmfluid.brimtumen",
       "inputItem": [
-        ["item","hbm:item.fluid_pack_full",1,244]
+        ["item","hbm:item.fluid_pack_full",1,245]
       ],
       "outputItem": [
         ["single",["hbm:item.fluid_pack_empty"]]
@@ -11526,7 +11526,7 @@
       ],
       "duration": 40,
       "power": 100,
-      "icon": ["hbm:item.fluid_icon",1,244,"{fill:32000,pressure:0}"]
+      "icon": ["hbm:item.fluid_icon",1,245,"{fill:32000,pressure:0}"]
     },
     {
       "name": "ass.packagehbmfluid.blood_of_the_martyr",
@@ -11537,7 +11537,7 @@
         ["BLOOD_OF_THE_MARTYR",32000]
       ],
       "outputItem": [
-        ["single",["hbm:item.fluid_pack_full",1,245]]
+        ["single",["hbm:item.fluid_pack_full",1,246]]
       ],
       "duration": 40,
       "power": 100
@@ -11545,7 +11545,7 @@
     {
       "name": "ass.unpackagehbmfluid.blood_of_the_martyr",
       "inputItem": [
-        ["item","hbm:item.fluid_pack_full",1,245]
+        ["item","hbm:item.fluid_pack_full",1,246]
       ],
       "outputItem": [
         ["single",["hbm:item.fluid_pack_empty"]]
@@ -11555,7 +11555,7 @@
       ],
       "duration": 40,
       "power": 100,
-      "icon": ["hbm:item.fluid_icon",1,245,"{fill:32000,pressure:0}"]
+      "icon": ["hbm:item.fluid_icon",1,246,"{fill:32000,pressure:0}"]
     },
     {
       "name": "ass.packagehbmfluid.haemoglobin",
@@ -11566,7 +11566,7 @@
         ["HAEMOGLOBIN",32000]
       ],
       "outputItem": [
-        ["single",["hbm:item.fluid_pack_full",1,246]]
+        ["single",["hbm:item.fluid_pack_full",1,247]]
       ],
       "duration": 40,
       "power": 100
@@ -11574,7 +11574,7 @@
     {
       "name": "ass.unpackagehbmfluid.haemoglobin",
       "inputItem": [
-        ["item","hbm:item.fluid_pack_full",1,246]
+        ["item","hbm:item.fluid_pack_full",1,247]
       ],
       "outputItem": [
         ["single",["hbm:item.fluid_pack_empty"]]
@@ -11584,7 +11584,7 @@
       ],
       "duration": 40,
       "power": 100,
-      "icon": ["hbm:item.fluid_icon",1,246,"{fill:32000,pressure:0}"]
+      "icon": ["hbm:item.fluid_icon",1,247,"{fill:32000,pressure:0}"]
     },
     {
       "name": "ass.packagehbmfluid.ambrosia",
@@ -11595,7 +11595,7 @@
         ["AMBROSIA",32000]
       ],
       "outputItem": [
-        ["single",["hbm:item.fluid_pack_full",1,247]]
+        ["single",["hbm:item.fluid_pack_full",1,248]]
       ],
       "duration": 40,
       "power": 100
@@ -11603,7 +11603,7 @@
     {
       "name": "ass.unpackagehbmfluid.ambrosia",
       "inputItem": [
-        ["item","hbm:item.fluid_pack_full",1,247]
+        ["item","hbm:item.fluid_pack_full",1,248]
       ],
       "outputItem": [
         ["single",["hbm:item.fluid_pack_empty"]]
@@ -11613,7 +11613,7 @@
       ],
       "duration": 40,
       "power": 100,
-      "icon": ["hbm:item.fluid_icon",1,247,"{fill:32000,pressure:0}"]
+      "icon": ["hbm:item.fluid_icon",1,248,"{fill:32000,pressure:0}"]
     },
     {
       "name": "ass.packagehbmfluid.morningstars_fire",
@@ -11624,7 +11624,7 @@
         ["MORNINGSTARS_FIRE",32000]
       ],
       "outputItem": [
-        ["single",["hbm:item.fluid_pack_full",1,248]]
+        ["single",["hbm:item.fluid_pack_full",1,249]]
       ],
       "duration": 40,
       "power": 100
@@ -11632,7 +11632,7 @@
     {
       "name": "ass.unpackagehbmfluid.morningstars_fire",
       "inputItem": [
-        ["item","hbm:item.fluid_pack_full",1,248]
+        ["item","hbm:item.fluid_pack_full",1,249]
       ],
       "outputItem": [
         ["single",["hbm:item.fluid_pack_empty"]]
@@ -11642,7 +11642,7 @@
       ],
       "duration": 40,
       "power": 100,
-      "icon": ["hbm:item.fluid_icon",1,248,"{fill:32000,pressure:0}"]
+      "icon": ["hbm:item.fluid_icon",1,249,"{fill:32000,pressure:0}"]
     },
     {
       "name": "ass.packagehbmfluid.heparin",
@@ -11653,7 +11653,7 @@
         ["HEPARIN",32000]
       ],
       "outputItem": [
-        ["single",["hbm:item.fluid_pack_full",1,249]]
+        ["single",["hbm:item.fluid_pack_full",1,250]]
       ],
       "duration": 40,
       "power": 100
@@ -11661,7 +11661,7 @@
     {
       "name": "ass.unpackagehbmfluid.heparin",
       "inputItem": [
-        ["item","hbm:item.fluid_pack_full",1,249]
+        ["item","hbm:item.fluid_pack_full",1,250]
       ],
       "outputItem": [
         ["single",["hbm:item.fluid_pack_empty"]]
@@ -11671,7 +11671,7 @@
       ],
       "duration": 40,
       "power": 100,
-      "icon": ["hbm:item.fluid_icon",1,249,"{fill:32000,pressure:0}"]
+      "icon": ["hbm:item.fluid_icon",1,250,"{fill:32000,pressure:0}"]
     },
     {
       "name": "ass.packagehbmfluid.chevreul_salt",
@@ -11682,7 +11682,7 @@
         ["CHEVREUL_SALT",32000]
       ],
       "outputItem": [
-        ["single",["hbm:item.fluid_pack_full",1,250]]
+        ["single",["hbm:item.fluid_pack_full",1,251]]
       ],
       "duration": 40,
       "power": 100
@@ -11690,7 +11690,7 @@
     {
       "name": "ass.unpackagehbmfluid.chevreul_salt",
       "inputItem": [
-        ["item","hbm:item.fluid_pack_full",1,250]
+        ["item","hbm:item.fluid_pack_full",1,251]
       ],
       "outputItem": [
         ["single",["hbm:item.fluid_pack_empty"]]
@@ -11700,7 +11700,7 @@
       ],
       "duration": 40,
       "power": 100,
-      "icon": ["hbm:item.fluid_icon",1,250,"{fill:32000,pressure:0}"]
+      "icon": ["hbm:item.fluid_icon",1,251,"{fill:32000,pressure:0}"]
     },
     {
       "name": "ass.packagehbmfluid.dialysate",
@@ -11711,7 +11711,7 @@
         ["DIALYSATE",32000]
       ],
       "outputItem": [
-        ["single",["hbm:item.fluid_pack_full",1,251]]
+        ["single",["hbm:item.fluid_pack_full",1,252]]
       ],
       "duration": 40,
       "power": 100
@@ -11719,7 +11719,7 @@
     {
       "name": "ass.unpackagehbmfluid.dialysate",
       "inputItem": [
-        ["item","hbm:item.fluid_pack_full",1,251]
+        ["item","hbm:item.fluid_pack_full",1,252]
       ],
       "outputItem": [
         ["single",["hbm:item.fluid_pack_empty"]]
@@ -11729,7 +11729,7 @@
       ],
       "duration": 40,
       "power": 100,
-      "icon": ["hbm:item.fluid_icon",1,251,"{fill:32000,pressure:0}"]
+      "icon": ["hbm:item.fluid_icon",1,252,"{fill:32000,pressure:0}"]
     },
     {
       "name": "ass.packagehbmfluid.dew_of_the_garden",
@@ -11740,7 +11740,7 @@
         ["DEW_OF_THE_GARDEN",32000]
       ],
       "outputItem": [
-        ["single",["hbm:item.fluid_pack_full",1,252]]
+        ["single",["hbm:item.fluid_pack_full",1,253]]
       ],
       "duration": 40,
       "power": 100
@@ -11748,7 +11748,7 @@
     {
       "name": "ass.unpackagehbmfluid.dew_of_the_garden",
       "inputItem": [
-        ["item","hbm:item.fluid_pack_full",1,252]
+        ["item","hbm:item.fluid_pack_full",1,253]
       ],
       "outputItem": [
         ["single",["hbm:item.fluid_pack_empty"]]
@@ -11758,7 +11758,7 @@
       ],
       "duration": 40,
       "power": 100,
-      "icon": ["hbm:item.fluid_icon",1,252,"{fill:32000,pressure:0}"]
+      "icon": ["hbm:item.fluid_icon",1,253,"{fill:32000,pressure:0}"]
     },
     {
       "name": "ass.packagehbmfluid.argent_bloat_pus",
@@ -11769,7 +11769,7 @@
         ["ARGENT_BLOAT_PUS",32000]
       ],
       "outputItem": [
-        ["single",["hbm:item.fluid_pack_full",1,253]]
+        ["single",["hbm:item.fluid_pack_full",1,254]]
       ],
       "duration": 40,
       "power": 100
@@ -11777,7 +11777,7 @@
     {
       "name": "ass.unpackagehbmfluid.argent_bloat_pus",
       "inputItem": [
-        ["item","hbm:item.fluid_pack_full",1,253]
+        ["item","hbm:item.fluid_pack_full",1,254]
       ],
       "outputItem": [
         ["single",["hbm:item.fluid_pack_empty"]]
@@ -11787,7 +11787,7 @@
       ],
       "duration": 40,
       "power": 100,
-      "icon": ["hbm:item.fluid_icon",1,253,"{fill:32000,pressure:0}"]
+      "icon": ["hbm:item.fluid_icon",1,254,"{fill:32000,pressure:0}"]
     },
     {
       "name": "ass.packagehbmfluid.bloat_pus",
@@ -11798,7 +11798,7 @@
         ["BLOAT_PUS",32000]
       ],
       "outputItem": [
-        ["single",["hbm:item.fluid_pack_full",1,254]]
+        ["single",["hbm:item.fluid_pack_full",1,255]]
       ],
       "duration": 40,
       "power": 100
@@ -11806,7 +11806,7 @@
     {
       "name": "ass.unpackagehbmfluid.bloat_pus",
       "inputItem": [
-        ["item","hbm:item.fluid_pack_full",1,254]
+        ["item","hbm:item.fluid_pack_full",1,255]
       ],
       "outputItem": [
         ["single",["hbm:item.fluid_pack_empty"]]
@@ -11816,7 +11816,7 @@
       ],
       "duration": 40,
       "power": 100,
-      "icon": ["hbm:item.fluid_icon",1,254,"{fill:32000,pressure:0}"]
+      "icon": ["hbm:item.fluid_icon",1,255,"{fill:32000,pressure:0}"]
     },
     {
       "name": "ass.packagehbmfluid.bloatspirit",
@@ -11827,7 +11827,7 @@
         ["BLOATSPIRIT",32000]
       ],
       "outputItem": [
-        ["single",["hbm:item.fluid_pack_full",1,255]]
+        ["single",["hbm:item.fluid_pack_full",1,256]]
       ],
       "duration": 40,
       "power": 100
@@ -11835,7 +11835,7 @@
     {
       "name": "ass.unpackagehbmfluid.bloatspirit",
       "inputItem": [
-        ["item","hbm:item.fluid_pack_full",1,255]
+        ["item","hbm:item.fluid_pack_full",1,256]
       ],
       "outputItem": [
         ["single",["hbm:item.fluid_pack_empty"]]
@@ -11845,7 +11845,7 @@
       ],
       "duration": 40,
       "power": 100,
-      "icon": ["hbm:item.fluid_icon",1,255,"{fill:32000,pressure:0}"]
+      "icon": ["hbm:item.fluid_icon",1,256,"{fill:32000,pressure:0}"]
     },
     {
       "name": "ass.packagehbmfluid.awesome",
@@ -11935,12 +11935,12 @@
       "icon": ["hbm:item.fluid_icon",1,225,"{fill:32000,pressure:0}"]
     },
     {
-      "name": "ass.packagehbmfluid.poison",
+      "name": "ass.packagehbmfluid.cay",
       "inputItem": [
         ["item","hbm:item.fluid_pack_empty"]
       ],
       "inputFluid": [
-        ["POISON",32000]
+        ["CAY",32000]
       ],
       "outputItem": [
         ["single",["hbm:item.fluid_pack_full",1,226]]
@@ -11949,9 +11949,38 @@
       "power": 100
     },
     {
-      "name": "ass.unpackagehbmfluid.poison",
+      "name": "ass.unpackagehbmfluid.cay",
       "inputItem": [
         ["item","hbm:item.fluid_pack_full",1,226]
+      ],
+      "outputItem": [
+        ["single",["hbm:item.fluid_pack_empty"]]
+      ],
+      "outputFluid": [
+        ["CAY",32000]
+      ],
+      "duration": 40,
+      "power": 100,
+      "icon": ["hbm:item.fluid_icon",1,226,"{fill:32000,pressure:0}"]
+    },
+    {
+      "name": "ass.packagehbmfluid.poison",
+      "inputItem": [
+        ["item","hbm:item.fluid_pack_empty"]
+      ],
+      "inputFluid": [
+        ["POISON",32000]
+      ],
+      "outputItem": [
+        ["single",["hbm:item.fluid_pack_full",1,227]]
+      ],
+      "duration": 40,
+      "power": 100
+    },
+    {
+      "name": "ass.unpackagehbmfluid.poison",
+      "inputItem": [
+        ["item","hbm:item.fluid_pack_full",1,227]
       ],
       "outputItem": [
         ["single",["hbm:item.fluid_pack_empty"]]
@@ -11961,7 +11990,7 @@
       ],
       "duration": 40,
       "power": 100,
-      "icon": ["hbm:item.fluid_icon",1,226,"{fill:32000,pressure:0}"]
+      "icon": ["hbm:item.fluid_icon",1,227,"{fill:32000,pressure:0}"]
     },
     {
       "name": "ass.packagehbmfluid.ticl4",
@@ -11972,7 +12001,7 @@
         ["TICL4",32000]
       ],
       "outputItem": [
-        ["single",["hbm:item.fluid_pack_full",1,229]]
+        ["single",["hbm:item.fluid_pack_full",1,230]]
       ],
       "duration": 40,
       "power": 100
@@ -11980,7 +12009,7 @@
     {
       "name": "ass.unpackagehbmfluid.ticl4",
       "inputItem": [
-        ["item","hbm:item.fluid_pack_full",1,229]
+        ["item","hbm:item.fluid_pack_full",1,230]
       ],
       "outputItem": [
         ["single",["hbm:item.fluid_pack_empty"]]
@@ -11990,7 +12019,7 @@
       ],
       "duration": 40,
       "power": 100,
-      "icon": ["hbm:item.fluid_icon",1,229,"{fill:32000,pressure:0}"]
+      "icon": ["hbm:item.fluid_icon",1,230,"{fill:32000,pressure:0}"]
     },
     {
       "name": "ass.packagehbmfluid.heavy_sand_slop",
@@ -12001,7 +12030,7 @@
         ["HEAVY_SAND_SLOP",32000]
       ],
       "outputItem": [
-        ["single",["hbm:item.fluid_pack_full",1,230]]
+        ["single",["hbm:item.fluid_pack_full",1,231]]
       ],
       "duration": 40,
       "power": 100
@@ -12009,7 +12038,7 @@
     {
       "name": "ass.unpackagehbmfluid.heavy_sand_slop",
       "inputItem": [
-        ["item","hbm:item.fluid_pack_full",1,230]
+        ["item","hbm:item.fluid_pack_full",1,231]
       ],
       "outputItem": [
         ["single",["hbm:item.fluid_pack_empty"]]
@@ -12019,7 +12048,7 @@
       ],
       "duration": 40,
       "power": 100,
-      "icon": ["hbm:item.fluid_icon",1,230,"{fill:32000,pressure:0}"]
+      "icon": ["hbm:item.fluid_icon",1,231,"{fill:32000,pressure:0}"]
     },
     {
       "name": "ass.packagehbmfluid.monazite_slop",
@@ -12030,7 +12059,7 @@
         ["MONAZITE_SLOP",32000]
       ],
       "outputItem": [
-        ["single",["hbm:item.fluid_pack_full",1,231]]
+        ["single",["hbm:item.fluid_pack_full",1,232]]
       ],
       "duration": 40,
       "power": 100
@@ -12038,7 +12067,7 @@
     {
       "name": "ass.unpackagehbmfluid.monazite_slop",
       "inputItem": [
-        ["item","hbm:item.fluid_pack_full",1,231]
+        ["item","hbm:item.fluid_pack_full",1,232]
       ],
       "outputItem": [
         ["single",["hbm:item.fluid_pack_empty"]]
@@ -12048,7 +12077,7 @@
       ],
       "duration": 40,
       "power": 100,
-      "icon": ["hbm:item.fluid_icon",1,231,"{fill:32000,pressure:0}"]
+      "icon": ["hbm:item.fluid_icon",1,232,"{fill:32000,pressure:0}"]
     },
     {
       "name": "ass.packagehbmfluid.tea",
@@ -12407,7 +12436,7 @@
         ["PISS",32000]
       ],
       "outputItem": [
-        ["single",["hbm:item.fluid_pack_full",1,256]]
+        ["single",["hbm:item.fluid_pack_full",1,257]]
       ],
       "duration": 40,
       "power": 100
@@ -12415,7 +12444,7 @@
     {
       "name": "ass.unpackagehbmfluid.piss",
       "inputItem": [
-        ["item","hbm:item.fluid_pack_full",1,256]
+        ["item","hbm:item.fluid_pack_full",1,257]
       ],
       "outputItem": [
         ["single",["hbm:item.fluid_pack_empty"]]
@@ -12425,7 +12454,7 @@
       ],
       "duration": 40,
       "power": 100,
-      "icon": ["hbm:item.fluid_icon",1,256,"{fill:32000,pressure:0}"]
+      "icon": ["hbm:item.fluid_icon",1,257,"{fill:32000,pressure:0}"]
     },
     {
       "name": "ass.packagehbmfluid.piss_hot",
@@ -12436,7 +12465,7 @@
         ["PISS_HOT",32000]
       ],
       "outputItem": [
-        ["single",["hbm:item.fluid_pack_full",1,257]]
+        ["single",["hbm:item.fluid_pack_full",1,258]]
       ],
       "duration": 40,
       "power": 100
@@ -12444,7 +12473,7 @@
     {
       "name": "ass.unpackagehbmfluid.piss_hot",
       "inputItem": [
-        ["item","hbm:item.fluid_pack_full",1,257]
+        ["item","hbm:item.fluid_pack_full",1,258]
       ],
       "outputItem": [
         ["single",["hbm:item.fluid_pack_empty"]]
@@ -12454,7 +12483,7 @@
       ],
       "duration": 40,
       "power": 100,
-      "icon": ["hbm:item.fluid_icon",1,257,"{fill:32000,pressure:0}"]
+      "icon": ["hbm:item.fluid_icon",1,258,"{fill:32000,pressure:0}"]
     },
     {
       "name": "ass.packagehbmfluid.piss_depleted",
@@ -12465,7 +12494,7 @@
         ["PISS_DEPLETED",32000]
       ],
       "outputItem": [
-        ["single",["hbm:item.fluid_pack_full",1,258]]
+        ["single",["hbm:item.fluid_pack_full",1,259]]
       ],
       "duration": 40,
       "power": 100
@@ -12473,7 +12502,7 @@
     {
       "name": "ass.unpackagehbmfluid.piss_depleted",
       "inputItem": [
-        ["item","hbm:item.fluid_pack_full",1,258]
+        ["item","hbm:item.fluid_pack_full",1,259]
       ],
       "outputItem": [
         ["single",["hbm:item.fluid_pack_empty"]]
@@ -12483,7 +12512,7 @@
       ],
       "duration": 40,
       "power": 100,
-      "icon": ["hbm:item.fluid_icon",1,258,"{fill:32000,pressure:0}"]
+      "icon": ["hbm:item.fluid_icon",1,259,"{fill:32000,pressure:0}"]
     },
     {
       "name": "ass.packagehbmfluid.natcrete",
@@ -12494,7 +12523,7 @@
         ["NATCRETE",32000]
       ],
       "outputItem": [
-        ["single",["hbm:item.fluid_pack_full",1,259]]
+        ["single",["hbm:item.fluid_pack_full",1,260]]
       ],
       "duration": 40,
       "power": 100
@@ -12502,7 +12531,7 @@
     {
       "name": "ass.unpackagehbmfluid.natcrete",
       "inputItem": [
-        ["item","hbm:item.fluid_pack_full",1,259]
+        ["item","hbm:item.fluid_pack_full",1,260]
       ],
       "outputItem": [
         ["single",["hbm:item.fluid_pack_empty"]]
@@ -12512,7 +12541,7 @@
       ],
       "duration": 40,
       "power": 100,
-      "icon": ["hbm:item.fluid_icon",1,259,"{fill:32000,pressure:0}"]
+      "icon": ["hbm:item.fluid_icon",1,260,"{fill:32000,pressure:0}"]
     },
     {
       "name": "ass.packagehbmfluid.buurcrete",
@@ -12523,7 +12552,7 @@
         ["BUURCRETE",32000]
       ],
       "outputItem": [
-        ["single",["hbm:item.fluid_pack_full",1,260]]
+        ["single",["hbm:item.fluid_pack_full",1,261]]
       ],
       "duration": 40,
       "power": 100
@@ -12531,7 +12560,7 @@
     {
       "name": "ass.unpackagehbmfluid.buurcrete",
       "inputItem": [
-        ["item","hbm:item.fluid_pack_full",1,260]
+        ["item","hbm:item.fluid_pack_full",1,261]
       ],
       "outputItem": [
         ["single",["hbm:item.fluid_pack_empty"]]
@@ -12541,7 +12570,7 @@
       ],
       "duration": 40,
       "power": 100,
-      "icon": ["hbm:item.fluid_icon",1,260,"{fill:32000,pressure:0}"]
+      "icon": ["hbm:item.fluid_icon",1,261,"{fill:32000,pressure:0}"]
     },
     {
       "name": "ass.packagehbmfluid.scrapcrete",
@@ -12552,7 +12581,7 @@
         ["SCRAPCRETE",32000]
       ],
       "outputItem": [
-        ["single",["hbm:item.fluid_pack_full",1,261]]
+        ["single",["hbm:item.fluid_pack_full",1,262]]
       ],
       "duration": 40,
       "power": 100
@@ -12560,7 +12589,7 @@
     {
       "name": "ass.unpackagehbmfluid.scrapcrete",
       "inputItem": [
-        ["item","hbm:item.fluid_pack_full",1,261]
+        ["item","hbm:item.fluid_pack_full",1,262]
       ],
       "outputItem": [
         ["single",["hbm:item.fluid_pack_empty"]]
@@ -12570,7 +12599,7 @@
       ],
       "duration": 40,
       "power": 100,
-      "icon": ["hbm:item.fluid_icon",1,261,"{fill:32000,pressure:0}"]
+      "icon": ["hbm:item.fluid_icon",1,262,"{fill:32000,pressure:0}"]
     },
     {
       "name": "ass.packagehbmfluid.buurmic_acid",
@@ -12581,7 +12610,7 @@
         ["BUURMIC_ACID",32000]
       ],
       "outputItem": [
-        ["single",["hbm:item.fluid_pack_full",1,262]]
+        ["single",["hbm:item.fluid_pack_full",1,263]]
       ],
       "duration": 40,
       "power": 100
@@ -12589,7 +12618,7 @@
     {
       "name": "ass.unpackagehbmfluid.buurmic_acid",
       "inputItem": [
-        ["item","hbm:item.fluid_pack_full",1,262]
+        ["item","hbm:item.fluid_pack_full",1,263]
       ],
       "outputItem": [
         ["single",["hbm:item.fluid_pack_empty"]]
@@ -12599,7 +12628,7 @@
       ],
       "duration": 40,
       "power": 100,
-      "icon": ["hbm:item.fluid_icon",1,262,"{fill:32000,pressure:0}"]
+      "icon": ["hbm:item.fluid_icon",1,263,"{fill:32000,pressure:0}"]
     },
     {
       "name": "ass.packagehbmfluid.diluted_buurmic_acid",
@@ -12610,7 +12639,7 @@
         ["DILUTED_BUURMIC_ACID",32000]
       ],
       "outputItem": [
-        ["single",["hbm:item.fluid_pack_full",1,263]]
+        ["single",["hbm:item.fluid_pack_full",1,264]]
       ],
       "duration": 40,
       "power": 100
@@ -12618,7 +12647,7 @@
     {
       "name": "ass.unpackagehbmfluid.diluted_buurmic_acid",
       "inputItem": [
-        ["item","hbm:item.fluid_pack_full",1,263]
+        ["item","hbm:item.fluid_pack_full",1,264]
       ],
       "outputItem": [
         ["single",["hbm:item.fluid_pack_empty"]]
@@ -12628,7 +12657,7 @@
       ],
       "duration": 40,
       "power": 100,
-      "icon": ["hbm:item.fluid_icon",1,263,"{fill:32000,pressure:0}"]
+      "icon": ["hbm:item.fluid_icon",1,264,"{fill:32000,pressure:0}"]
     },
     {
       "name": "ass.packagehbmfluid.light_buurmium_solution",
@@ -12639,7 +12668,7 @@
         ["LIGHT_BUURMIUM_SOLUTION",32000]
       ],
       "outputItem": [
-        ["single",["hbm:item.fluid_pack_full",1,264]]
+        ["single",["hbm:item.fluid_pack_full",1,265]]
       ],
       "duration": 40,
       "power": 100
@@ -12647,7 +12676,7 @@
     {
       "name": "ass.unpackagehbmfluid.light_buurmium_solution",
       "inputItem": [
-        ["item","hbm:item.fluid_pack_full",1,264]
+        ["item","hbm:item.fluid_pack_full",1,265]
       ],
       "outputItem": [
         ["single",["hbm:item.fluid_pack_empty"]]
@@ -12657,7 +12686,65 @@
       ],
       "duration": 40,
       "power": 100,
-      "icon": ["hbm:item.fluid_icon",1,264,"{fill:32000,pressure:0}"]
+      "icon": ["hbm:item.fluid_icon",1,265,"{fill:32000,pressure:0}"]
+    },
+    {
+      "name": "ass.packagehbmfluid.sulfur_dioxide",
+      "inputItem": [
+        ["item","hbm:item.fluid_pack_empty"]
+      ],
+      "inputFluid": [
+        ["SULFUR_DIOXIDE",32000]
+      ],
+      "outputItem": [
+        ["single",["hbm:item.fluid_pack_full",1,266]]
+      ],
+      "duration": 40,
+      "power": 100
+    },
+    {
+      "name": "ass.unpackagehbmfluid.sulfur_dioxide",
+      "inputItem": [
+        ["item","hbm:item.fluid_pack_full",1,266]
+      ],
+      "outputItem": [
+        ["single",["hbm:item.fluid_pack_empty"]]
+      ],
+      "outputFluid": [
+        ["SULFUR_DIOXIDE",32000]
+      ],
+      "duration": 40,
+      "power": 100,
+      "icon": ["hbm:item.fluid_icon",1,266,"{fill:32000,pressure:0}"]
+    },
+    {
+      "name": "ass.packagehbmfluid.sodium_metavanadate",
+      "inputItem": [
+        ["item","hbm:item.fluid_pack_empty"]
+      ],
+      "inputFluid": [
+        ["SODIUM_METAVANADATE",32000]
+      ],
+      "outputItem": [
+        ["single",["hbm:item.fluid_pack_full",1,267]]
+      ],
+      "duration": 40,
+      "power": 100
+    },
+    {
+      "name": "ass.unpackagehbmfluid.sodium_metavanadate",
+      "inputItem": [
+        ["item","hbm:item.fluid_pack_full",1,267]
+      ],
+      "outputItem": [
+        ["single",["hbm:item.fluid_pack_empty"]]
+      ],
+      "outputFluid": [
+        ["SODIUM_METAVANADATE",32000]
+      ],
+      "duration": 40,
+      "power": 100,
+      "icon": ["hbm:item.fluid_icon",1,267,"{fill:32000,pressure:0}"]
     },
     {
       "name": "ass.packagehbmfluid.custom_demo",

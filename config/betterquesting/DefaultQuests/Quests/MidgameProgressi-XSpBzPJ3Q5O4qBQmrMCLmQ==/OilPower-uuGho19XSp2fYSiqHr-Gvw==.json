@@ -17,7 +17,7 @@
         "id:8": "minecraft:stick"
       },
       "countAsQuest:1": 1,
-      "desc:8": "Processing §6Oil§r yields a variety of products which can be used as fuel. This quest branch shows you all of the machines that can process this fuel into energy.\n\nEach machine has varying uses for varying fuel grades and varying efficiencies, so you should see which one is best for your specific fuel.",
+      "desc:8": "Processing §6Oil§r yields a variety of products which can be used as fuel. This quest branch shows you all of the machines that can process these fuels into energy.\n\nEach machine supports only certain fuel grades at varying efficiencies, so you should see which one is best for your specific fuel.",
       "globalShare:1": 0,
       "icon:10": {
         "Count:3": 1,

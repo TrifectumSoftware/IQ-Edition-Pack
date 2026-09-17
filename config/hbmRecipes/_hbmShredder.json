@@ -10,6 +10,10 @@
       "output": ["hbm:item.scrap_plastic",1,9]
     },
     {
+      "input": ["hbm:tile.bobblehead",1,34],
+      "output": ["hbm:item.scrap_plastic"]
+    },
+    {
       "input": ["hbm:item.ore_cleaned"],
       "output": ["hbm:item.ore_enriched"]
     },
@@ -92,6 +96,10 @@
     {
       "input": ["hbm:tile.deco_pipe_rim_rusted"],
       "output": ["hbm:item.powder_steel"]
+    },
+    {
+      "input": ["hbm:tile.bobblehead",1,35],
+      "output": ["hbm:item.scrap_plastic"]
     },
     {
       "input": ["hbm:item.crystal_niter"],
@@ -399,6 +407,10 @@
     },
     {
       "input": ["hbm:tile.bobblehead",1,31],
+      "output": ["hbm:item.scrap_plastic"]
+    },
+    {
+      "input": ["hbm:tile.bobblehead",1,33],
       "output": ["hbm:item.scrap_plastic"]
     },
     {

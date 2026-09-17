@@ -412,6 +412,17 @@
     },
     {
       "inputs": [
+        ["dict","plateTitanium"]
+      ],
+      "outputs": [
+        ["hbm:tile.sheetmetal",4,1.0]
+      ],
+      "tierLower": 1,
+      "tierUpper": -1,
+      "overlay": "CONSTRUCTION"
+    },
+    {
+      "inputs": [
         ["dict","ingotAluminum"]
       ],
       "outputs": [
@@ -3260,7 +3271,7 @@
       "outputs": [
         ["hbm:item.glyphid_meat_nether",2,1.0],
         ["hbm:item.glyphid_meat_nether",0.5],
-        ["hbm:item.glyphid_gland",1,235,0.5],
+        ["hbm:item.glyphid_gland",1,236,0.5],
         ["minecraft:quartz",0.5]
       ],
       "tierLower": 1,

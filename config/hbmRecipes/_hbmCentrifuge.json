@@ -589,15 +589,6 @@
       ]
     },
     {
-      "input": ["dict","crystalRedPhosphorus"],
-      "output": [
-        ["hbm:item.powder_fire",3],
-        ["hbm:item.powder_fire",3],
-        ["hbm:item.ingot_phosphorus",2],
-        ["minecraft:blaze_powder",2]
-      ]
-    },
-    {
       "input": ["item","hbm:item.bedrock_ore",1,553],
       "output": [
         ["hbm:item.bedrock_ore",1,809],
@@ -3067,6 +3058,15 @@
         ["hbm:item.bedrock_ore",2,3634],
         ["hbm:item.bedrock_ore",2,4658],
         ["hbm:item.bedrock_ore",2,5682]
+      ]
+    },
+    {
+      "input": ["dict","crystalPhosphorus"],
+      "output": [
+        ["hbm:item.powder_fire",3],
+        ["hbm:item.powder_fire",3],
+        ["hbm:item.ingot_phosphorus",2],
+        ["minecraft:blaze_powder",2]
       ]
     },
     {

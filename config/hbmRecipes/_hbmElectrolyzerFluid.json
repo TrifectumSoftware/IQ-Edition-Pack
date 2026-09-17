@@ -1,22 +1,51 @@
 {
   "recipes": [
     {
-      "input": ["REDMUD",450],
-      "output1": ["MERCURY",150],
-      "output2": ["LYE",50],
+      "input": ["COPPERSULFATE",200],
+      "output1": ["NONE",0],
+      "output2": ["OXYGEN",50],
       "byproducts": [
-        ["hbm:item.powder_titanium",3],
-        ["hbm:item.powder_iron",3],
-        ["hbm:item.powder_aluminium",2]
+        ["hbm:item.powder_copper",2],
+        ["hbm:item.sulfur",2]
+      ],
+      "duration": 40
+    },
+    {
+      "input": ["AQUEOUS_NICKEL",300],
+      "output1": ["NONE",0],
+      "output2": ["NONE",0],
+      "byproducts": [
+        ["hbm:item.powder_nickel",2],
+        ["hbm:item.powder_iron",2],
+        ["hbm:item.sulfur",4]
+      ],
+      "duration": 40
+    },
+    {
+      "input": ["POTASSIUM_CHLORIDE",250],
+      "output1": ["CHLORINE",125],
+      "output2": ["NONE",0],
+      "byproducts": [
+        ["hbm:item.dust"]
       ],
       "duration": 20
     },
     {
-      "input": ["TICL4",1000],
-      "output1": ["NONE",0],
-      "output2": ["CHLORINE",500],
+      "input": ["BRINE",400],
+      "output1": ["HYDROGEN",200],
+      "output2": ["OXYGEN",200],
       "byproducts": [
-        ["hbm:item.powder_titanium",4]
+        ["hbm:item.powder_sodium",2]
+      ],
+      "duration": 40
+    },
+    {
+      "input": ["MONAZITE_SLOP",250],
+      "output1": ["NONE",0],
+      "output2": ["CHLORINE",250],
+      "byproducts": [
+        ["hbm:item.powder_thorium"],
+        ["hbm:item.powder_desh_mix"]
       ],
       "duration": 20
     },
@@ -41,74 +70,6 @@
       "duration": 40
     },
     {
-      "input": ["AQUEOUS_NICKEL",300],
-      "output1": ["NONE",0],
-      "output2": ["NONE",0],
-      "byproducts": [
-        ["hbm:item.powder_nickel",2],
-        ["hbm:item.powder_iron",2],
-        ["hbm:item.sulfur",4]
-      ],
-      "duration": 40
-    },
-    {
-      "input": ["LITHCARBONATE",1000],
-      "output1": ["OXYGEN",12000],
-      "output2": ["NONE",0],
-      "byproducts": [
-        ["hbm:item.powder_lithium"],
-        ["hbm:item.ingot_graphite"]
-      ],
-      "duration": 10
-    },
-    {
-      "input": ["CHEVREUL_SALT",1000],
-      "output1": ["CARBONDIOXIDE",250],
-      "output2": ["NONE",0],
-      "byproducts": [
-        ["hbm:item.powder_copper",2],
-        ["hbm:item.powder_calcium"]
-      ],
-      "duration": 20
-    },
-    {
-      "input": ["BRINE",400],
-      "output1": ["HYDROGEN",200],
-      "output2": ["OXYGEN",200],
-      "byproducts": [
-        ["hbm:item.powder_sodium",2]
-      ],
-      "duration": 40
-    },
-    {
-      "input": ["HCL",1000],
-      "output1": ["HYDROGEN",500],
-      "output2": ["CHLORINE",500],
-      "duration": 40
-    },
-    {
-      "input": ["CALCIUM_CHLORIDE",250],
-      "output1": ["CHLORINE",125],
-      "output2": ["CALCIUM_SOLUTION",125],
-      "duration": 20
-    },
-    {
-      "input": ["MONAZITE_SLOP",250],
-      "output1": ["NONE",0],
-      "output2": ["CHLORINE",250],
-      "byproducts": [
-        ["hbm:item.powder_thorium"],
-        ["hbm:item.powder_desh_mix"]
-      ],
-      "duration": 20
-    },
-    {
-      "input": ["WATER",2000],
-      "output1": ["HYDROGEN",200],
-      "output2": ["OXYGEN",200],
-      "duration": 10
-    },
-    {
       "input": ["HEAVYWATER",2000],
       "output1": ["DEUTERIUM",200],
       "output2": ["OXYGEN",200],
@@ -126,21 +87,11 @@
       "duration": 20
     },
     {
-      "input": ["COPPERSULFATE",200],
+      "input": ["TICL4",1000],
       "output1": ["NONE",0],
-      "output2": ["OXYGEN",50],
+      "output2": ["CHLORINE",500],
       "byproducts": [
-        ["hbm:item.powder_copper",2],
-        ["hbm:item.sulfur",2]
-      ],
-      "duration": 40
-    },
-    {
-      "input": ["POTASSIUM_CHLORIDE",250],
-      "output1": ["CHLORINE",125],
-      "output2": ["NONE",0],
-      "byproducts": [
-        ["hbm:item.dust"]
+        ["hbm:item.powder_titanium",4]
       ],
       "duration": 20
     },
@@ -152,6 +103,55 @@
         ["hbm:item.powder_zirconium",2]
       ],
       "duration": 20
+    },
+    {
+      "input": ["CHEVREUL_SALT",1000],
+      "output1": ["CARBONDIOXIDE",250],
+      "output2": ["NONE",0],
+      "byproducts": [
+        ["hbm:item.powder_copper",2],
+        ["hbm:item.powder_calcium"]
+      ],
+      "duration": 20
+    },
+    {
+      "input": ["WATER",2000],
+      "output1": ["HYDROGEN",200],
+      "output2": ["OXYGEN",200],
+      "duration": 10
+    },
+    {
+      "input": ["REDMUD",450],
+      "output1": ["MERCURY",150],
+      "output2": ["LYE",50],
+      "byproducts": [
+        ["hbm:item.powder_titanium",3],
+        ["hbm:item.powder_iron",3],
+        ["hbm:item.powder_aluminium",2]
+      ],
+      "duration": 20
+    },
+    {
+      "input": ["CALCIUM_CHLORIDE",250],
+      "output1": ["CHLORINE",125],
+      "output2": ["CALCIUM_SOLUTION",125],
+      "duration": 20
+    },
+    {
+      "input": ["LITHCARBONATE",1000],
+      "output1": ["OXYGEN",12000],
+      "output2": ["NONE",0],
+      "byproducts": [
+        ["hbm:item.powder_lithium"],
+        ["hbm:item.ingot_graphite"]
+      ],
+      "duration": 10
+    },
+    {
+      "input": ["HCL",1000],
+      "output1": ["HYDROGEN",500],
+      "output2": ["CHLORINE",500],
+      "duration": 40
     }
   ]
 }
