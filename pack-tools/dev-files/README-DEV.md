@@ -36,9 +36,32 @@ Double-click `launch.bat`, or from PowerShell:
 powershell -ExecutionPolicy Bypass -File .\launch.ps1
 ```
 
-The launcher starts the instance in offline mode as `Dev` by default
-(`DEV_USERNAME` changes the name). Multiplayer/online play can be done by
-importing `instance.cfg` + `minecraft/` into your normal PrismLauncher as usual.
+The launcher starts the normal Minecraft title screen in offline mode as
+`Dev` by default (`DEV_USERNAME` changes the name). Multiplayer/online play can
+be done by importing `instance.cfg` + `minecraft/` into your normal
+PrismLauncher as usual. Auto-join is explicitly disabled (`JoinWorldOnLaunch=`
+is empty); the client never loads straight into a world.
+
+## Auto-update (remote)
+
+Each launch checks `origin/main` (the GitHub repo) and fast-forwards the
+`minecraft/` git repo when possible. Non-conflicting local edits are kept; if
+an update conflicts with local edits it is skipped and a message tells you to
+run the updater.
+
+Manual update scripts in the workspace root:
+
+```bash
+./update.sh             # Linux: fast-forward to latest origin/main
+./update.sh --force     # backup local tracked diff, reset to latest
+powershell -ExecutionPolicy Bypass -File .\update.ps1          # Windows
+powershell -ExecutionPolicy Bypass -File .\update.ps1 -Force   # reset to latest
+```
+
+Set `DEV_AUTO_UPDATE=0` to disable the launch-time update check. Updated files
+include mods, configs, quests, and the latest NTM: IQ Edition jar. (The tiny
+root launcher scripts themselves are replaced only by downloading a newer dev
+zip; all pack content and launcher internals under `minecraft/` update via git.)
 
 ## Editing and committing
 

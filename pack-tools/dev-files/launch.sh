@@ -13,6 +13,34 @@ PLAYER_NAME="${DEV_USERNAME:-Dev}"
 log() { printf '[IQ-Dev] %s\n' "$*"; }
 die() { printf '[IQ-Dev] ERROR: %s\n' "$*" >&2; exit 1; }
 
+auto_update_pack() {
+  if [ "${DEV_AUTO_UPDATE:-1}" = "0" ]; then return 0; fi
+  local repo="$BASE/minecraft"
+  [ -d "$repo/.git" ] || return 0
+  if ! command -v git >/dev/null 2>&1; then
+    log "git not found; skipping pack auto-update."
+    return 0
+  fi
+  log "Checking for pack updates from origin/main..."
+  if ! git -C "$repo" fetch --quiet origin main 2>/dev/null; then
+    log "Auto-update check failed (offline?); continuing with local pack."
+    return 0
+  fi
+  local old_sha new_sha
+  old_sha="$(git -C "$repo" rev-parse HEAD 2>/dev/null || true)"
+  new_sha="$(git -C "$repo" rev-parse FETCH_HEAD 2>/dev/null || true)"
+  if [ -z "$new_sha" ] || [ "$old_sha" = "$new_sha" ]; then
+    log "Pack is up to date ($(git -C "$repo" log -1 --format='%h %s' 2>/dev/null || echo unknown))."
+    return 0
+  fi
+  if git -C "$repo" merge --ff-only --quiet FETCH_HEAD 2>/dev/null; then
+    log "Updated pack to $(git -C "$repo" log -1 --format='%h %s')."
+  else
+    log "Update available ($(git -C "$repo" log -1 --format='%h' "$new_sha" 2>/dev/null || echo "$new_sha")), but local changes conflict; skipping auto-update. Run ./update.sh --force to update and back up your changes."
+  fi
+}
+
+
 find_prism() {
   if [ -n "${PRISM_LAUNCHER:-}" ]; then
     if [ -x "$PRISM_LAUNCHER" ]; then printf '%s\n' "$PRISM_LAUNCHER"; return 0; fi
@@ -165,6 +193,8 @@ copy_prism_accounts() {
   return 1
 }
 
+auto_update_pack
+
 PRISM_BIN="$(find_prism)" || die "PrismLauncher not found. Install PrismLauncher, or set PRISM_LAUNCHER to its executable."
 JAVA_BIN="$(find_java25 || true)"
 if [ -z "$JAVA_BIN" ]; then
@@ -211,6 +241,7 @@ awk -v jp="$JAVA_BIN" '
   }
   /^\[/ { in_general = 0 }
   in_general && /^JavaPath=/ { next }
+  in_general && /^JoinWorldOnLaunch=/ { print "JoinWorldOnLaunch="; next }
   { print }
   END { if (!wrote_java) exit 3 }
 ' "$INSTANCE_DIR/instance.cfg" > "$tmp_cfg" || { rm -f "$tmp_cfg"; die "Could not update generated instance.cfg"; }

@@ -13,6 +13,36 @@ function Write-Log([string]$Message) {
     Write-Host "[IQ-Dev] $Message"
 }
 
+function Update-Pack {
+    if ($env:DEV_AUTO_UPDATE -eq "0") { return }
+    $repo = Join-Path $Base "minecraft"
+    if (-not (Test-Path -LiteralPath (Join-Path $repo ".git"))) { return }
+    if (-not (Get-Command git -ErrorAction SilentlyContinue)) {
+        Write-Log "git not found; skipping pack auto-update."
+        return
+    }
+    Write-Log "Checking for pack updates from origin/main..."
+    & git -C $repo fetch --quiet origin main 2>$null
+    if ($LASTEXITCODE -ne 0) {
+        Write-Log "Auto-update check failed (offline?); continuing with local pack."
+        return
+    }
+    $oldSha = (& git -C $repo rev-parse HEAD 2>$null | Out-String).Trim()
+    $newSha = (& git -C $repo rev-parse FETCH_HEAD 2>$null | Out-String).Trim()
+    if (-not $newSha -or $oldSha -eq $newSha) {
+        $desc = (& git -C $repo log -1 --format="%h %s" 2>$null | Out-String).Trim()
+        Write-Log "Pack is up to date ($desc)."
+        return
+    }
+    & git -C $repo merge --ff-only --quiet FETCH_HEAD 2>$null
+    if ($LASTEXITCODE -eq 0) {
+        $desc = (& git -C $repo log -1 --format="%h %s" 2>$null | Out-String).Trim()
+        Write-Log "Updated pack to $desc."
+    } else {
+        Write-Log "Update available, but local changes conflict; skipping auto-update. Run .\update.ps1 -Force to update and back up your changes."
+    }
+}
+
 function Find-Prism {
     $candidates = New-Object System.Collections.Generic.List[string]
     if ($env:PRISM_LAUNCHER) { $candidates.Add($env:PRISM_LAUNCHER) }
@@ -154,6 +184,8 @@ function Copy-PrismAccounts {
     return $false
 }
 
+Update-Pack
+
 $Prism = Find-Prism
 if (-not $Prism) {
     throw "PrismLauncher not found. Install PrismLauncher, or set PRISM_LAUNCHER to prismlauncher.exe."
@@ -226,6 +258,10 @@ foreach ($line in $lines) {
     }
     if ($line -match '^\[') { $inGeneral = $false }
     if ($inGeneral -and $line -match '^JavaPath=') { continue }
+    if ($inGeneral -and $line -match '^JoinWorldOnLaunch=') {
+        $newLines.Add("JoinWorldOnLaunch=")
+        continue
+    }
     if ($inGeneral -and $line -match '^AutomaticJava=') {
         $newLines.Add("AutomaticJava=false")
         continue
