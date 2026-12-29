@@ -17,7 +17,7 @@
         "id:8": "minecraft:stick"
       },
       "countAsQuest:1": 1,
-      "desc:8": "The §6Industrial Liquefaction Machine§r is an electrical machine that allows you to turn various items into liquids. \n\nIt is used to create various PWR Coolants, and is the inverse of the §6Industrial Solidification Machine§r.",
+      "desc:8": "The §6Industrial Liquefaction Machine§r is an electrical machine that allows you to turn various items into liquids. \n\nIt is used to create various PWR Coolants, and is the inverse of the [quest]Industrial Solidification Machine[/quest].",
       "globalShare:1": 0,
       "icon:10": {
         "Count:3": 1,

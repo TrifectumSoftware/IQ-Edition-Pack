@@ -17,7 +17,7 @@
         "id:8": "minecraft:stick"
       },
       "countAsQuest:1": 1,
-      "desc:8": "§bHemp §rcan be used to automate§6 Insulators§r for future use.\n\nBy processing Hemp into Ethanol, you can infinitely feed your §6[quest]Automatic Thresher[/quest]§r with Ethanol as fuel, and by using a §6[quest]Conveyors[/quest]§r on the same conveyor you have your Hemp on, you can make sure it\u0027s limited such that it won\u0027t take more than necessary.\n\nThis leaves a surplus of hemp, and you can craft it into String using§6 Automatic Crafting Tables§r.§r§r Using a §eConveyor Splitter§r, you can divide this string, with one of the split belts producing Wool. At the end, you can combine the two to produce §dinfinite§r Insulators.\n\n",
+      "desc:8": "§bHemp §rcan be used to automate§6 Insulators§r for future use.\n\nBy processing Hemp into Ethanol, you can infinitely feed your §6[quest]Automatic Thresher[/quest]§r with Ethanol as fuel, and by using §6Conveyor Grabbers§f on the same conveyor you have your Hemp on, you can make sure it\u0027s limited such that it won\u0027t take more than necessary.§r\n\nThis leaves a surplus of hemp, and you can craft it into String using§6 Automatic Crafting Tables§r.§r§r Using a §eConveyor Splitter§r, you can divide this string, with one of the split belts producing Wool. At the end, you can combine the two to produce §dinfinite§r Insulators.\n\n",
       "globalShare:1": 0,
       "icon:10": {
         "Count:3": 1,

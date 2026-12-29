@@ -17,18 +17,18 @@
         "id:8": "minecraft:stick"
       },
       "countAsQuest:1": 1,
-      "desc:8": "No Description",
+      "desc:8": "This information questline diverges into a few important machines that you unlock that are important to expanding your industrialisation.",
       "globalShare:1": 0,
       "icon:10": {
         "Count:3": 1,
-        "Damage:2": 0,
+        "Damage:2": 5,
         "OreDict:8": "",
-        "id:8": "hbm:item.drone_linker"
+        "id:8": "hbm:tile.concrete_colored_ext"
       },
       "isMain:1": 0,
       "isSilent:1": 0,
       "lockedProgress:1": 0,
-      "name:8": "New Quest",
+      "name:8": "The Factory Must Grow",
       "notification_duration:5": -1.0,
       "notification_effect:3": -1,
       "notification_fade_in:5": -1.0,
@@ -54,8 +54,13 @@
       "visibility:8": "NORMAL"
     }
   },
-  "questIDHigh:4": 2450142203227950185,
-  "questIDLow:4": -5447978619619058733,
+  "questIDHigh:4": -4781013791629488696,
+  "questIDLow:4": -7435974596731757392,
   "rewards:9": {},
-  "tasks:9": {}
+  "tasks:9": {
+    "0:10": {
+      "index:3": 0,
+      "taskID:8": "bq_standard:checkbox"
+    }
+  }
 }

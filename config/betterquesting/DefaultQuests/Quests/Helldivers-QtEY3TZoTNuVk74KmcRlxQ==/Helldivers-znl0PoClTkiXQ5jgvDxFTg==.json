@@ -1,10 +1,5 @@
 {
-  "preRequisites:9": {
-    "0:10": {
-      "questIDHigh:4": 5109527905043236333,
-      "questIDLow:4": -7815386002482808706
-    }
-  },
+  "preRequisites:9": {},
   "properties:10": {
     "betterquesting:10": {
       "autoClaim:1": 0,
@@ -23,12 +18,12 @@
         "Count:3": 1,
         "Damage:2": 0,
         "OreDict:8": "",
-        "id:8": "hbm:tile.machine_coker"
+        "id:8": "minecraft:nether_star"
       },
       "isMain:1": 0,
       "isSilent:1": 0,
       "lockedProgress:1": 0,
-      "name:8": "New Quest",
+      "name:8": "Helldivers",
       "notification_duration:5": -1.0,
       "notification_effect:3": -1,
       "notification_fade_in:5": -1.0,
@@ -54,8 +49,8 @@
       "visibility:8": "NORMAL"
     }
   },
-  "questIDHigh:4": -4824654037240559939,
-  "questIDLow:4": -7787325660700295062,
+  "questIDHigh:4": -3568693417919295928,
+  "questIDLow:4": -7547020459544656562,
   "rewards:9": {},
   "tasks:9": {}
 }

@@ -65,3 +65,5 @@
 - **journeymap 6.0.2** -> **6.0.10** (DataFixerUpper 10 compatibility)
 - Renderer swap: removed rple 2.2.4, falsetweaks 4.4.6, beddium 1.3.0-j25, lumi 1.2.1, chunkapi 0.8.3, mcpatcher 0.3.0; installed Angelica 2.2.62
 - UniMixins 0.3.1 -> 0.3.2 (Java 21 early/late mixin support for Angelica 2.2.62)
+- **NTM: IQ Edition** updated to latest local reobfuscated build (`1.0.27_X5771_H261`, 5810 classes, built 2026-12-29 from the IQ Edition source working tree)
+- **Questbook** updated from Simmtronics SSD `NTMPack` instance (2026-10-12): 22 quest lines, 414 quest JSON files (new Bronze, Color Tool, Free Cursor Mode, Infotab, Steam Press, Midgame machines, Helldivers and NoQuestLine quests)
