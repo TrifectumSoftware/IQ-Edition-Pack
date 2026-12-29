@@ -36,6 +36,11 @@ Double-click `launch.bat`, or from PowerShell:
 powershell -ExecutionPolicy Bypass -File .\launch.ps1
 ```
 
+The launcher finds PrismLauncher via `PRISM_LAUNCHER`, PATH, the registry,
+standard install folders, and common folders on every drive (for example
+`F:\apps\PrismLauncher`). If it still cannot find it, a file picker / prompt
+asks for `prismlauncher.exe` once and saves the path to `.prism-path.txt`.
+
 The launcher starts the normal Minecraft title screen in offline mode as
 `Dev` by default (`DEV_USERNAME` changes the name). Multiplayer/online play can
 be done by importing `instance.cfg` + `minecraft/` into your normal

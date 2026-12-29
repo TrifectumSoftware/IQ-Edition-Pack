@@ -56,6 +56,13 @@ function Update-Pack {
 function Find-Prism {
     $candidates = New-Object System.Collections.Generic.List[string]
     if ($env:PRISM_LAUNCHER) { $candidates.Add($env:PRISM_LAUNCHER) }
+    $saved = Join-Path $Base ".prism-path.txt"
+    if (Test-Path -LiteralPath $saved -PathType Leaf) {
+        try {
+            $first = Get-Content -LiteralPath $saved -ErrorAction SilentlyContinue | Select-Object -First 1
+            if ($first) { $candidates.Add($first.Trim()) }
+        } catch { }
+    }
     foreach ($name in @("prismlauncher.exe", "PrismLauncher.exe", "prismlauncher", "PrismLauncher")) {
         $cmd = Get-Command $name -ErrorAction SilentlyContinue
         if ($cmd) { $candidates.Add($cmd.Source) }
@@ -68,11 +75,94 @@ function Find-Prism {
         $candidates.Add((Join-Path $env:APPDATA "PrismLauncher\prismlauncher.exe"))
         $candidates.Add((Join-Path $env:APPDATA "PrismLauncher\PrismLauncher.exe"))
     }
-    $candidates.Add("C:\Program Files\PrismLauncher\prismlauncher.exe")
-    $candidates.Add("C:\Program Files\PrismLauncher\PrismLauncher.exe")
-    $candidates.Add("C:\Program Files (x86)\PrismLauncher\prismlauncher.exe")
+    $exeNames = @("prismlauncher.exe", "PrismLauncher.exe")
+    # Registry: App Paths and installed PrismLauncher entries.
+    foreach ($key in @(
+        "HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\App Paths\prismlauncher.exe",
+        "HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\App Paths\prismlauncher.exe"
+    )) {
+        try {
+            $val = (Get-ItemProperty -LiteralPath $key -ErrorAction SilentlyContinue).'(default)'
+            if ($val) { $candidates.Add($val) }
+        } catch { }
+    }
+    foreach ($root in @("HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall", "HKLM:\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall", "HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall")) {
+        try {
+            Get-ChildItem -LiteralPath $root -ErrorAction SilentlyContinue | ForEach-Object {
+                $props = Get-ItemProperty -LiteralPath $_.PSPath -ErrorAction SilentlyContinue
+                if ($props.DisplayName -like "*Prism*" -and $props.InstallLocation) {
+                    foreach ($exe in $exeNames) { $candidates.Add((Join-Path $props.InstallLocation $exe)) }
+                }
+            }
+        } catch { }
+    }
+    # Common install folders on every fixed drive (e.g. F:\apps\PrismLauncher).
+    $driveRoots = @()
+    try {
+        $driveRoots = @(Get-PSDrive -PSProvider FileSystem -ErrorAction SilentlyContinue | ForEach-Object { $_.Root })
+    } catch { }
+    if (-not ($driveRoots | Where-Object { $_ -like "C:*" })) { $driveRoots += "C:\" }
+    foreach ($r in $driveRoots) {
+        if (-not $r) { continue }
+        $base = $r.TrimEnd("\")
+        foreach ($sub in @("PrismLauncher", "apps\PrismLauncher", "Apps\PrismLauncher", "Games\PrismLauncher", "Tools\PrismLauncher", "tools\PrismLauncher", "Program Files\PrismLauncher", "Program Files (x86)\PrismLauncher")) {
+            foreach ($exe in $exeNames) {
+                $candidates.Add((Join-Path (Join-Path $base $sub) $exe))
+            }
+        }
+    }
     foreach ($c in $candidates) {
         if ($c -and (Test-Path -LiteralPath $c -PathType Leaf)) { return $c }
+    }
+    # Last resort: look for PrismLauncher\prismlauncher.exe / PrismLauncher.exe up to depth 4
+    # under common user folders and drive root folders.
+    $searchRoots = New-Object System.Collections.Generic.List[string]
+    if ($env:USERPROFILE) {
+        foreach ($sub in @("Desktop", "Downloads", "Documents", "Apps", "Games", "Programs")) {
+            $searchRoots.Add((Join-Path $env:USERPROFILE $sub))
+        }
+    }
+    foreach ($r in $driveRoots) {
+        if (-not $r) { continue }
+        $searchRoots.Add($r)
+    }
+    foreach ($sr in $searchRoots) {
+        if (-not (Test-Path -LiteralPath $sr -PathType Container)) { continue }
+        try {
+            $found = Get-ChildItem -LiteralPath $sr -Filter "prismlauncher.exe" -Recurse -Depth 4 -File -ErrorAction SilentlyContinue | Select-Object -First 1
+            if ($found) { return $found.FullName }
+            $found = Get-ChildItem -LiteralPath $sr -Filter "PrismLauncher.exe" -Recurse -Depth 4 -File -ErrorAction SilentlyContinue | Select-Object -First 1
+            if ($found) { return $found.FullName }
+        } catch { }
+    }
+    return $null
+}
+
+function Prompt-ForPrism {
+    Write-Log "PrismLauncher was not found automatically."
+    $chosen = $null
+    try {
+        Add-Type -AssemblyName System.Windows.Forms
+        $dlg = New-Object System.Windows.Forms.OpenFileDialog
+        $dlg.Title = "Locate prismlauncher.exe"
+        $dlg.Filter = "PrismLauncher (prismlauncher.exe)|prismlauncher.exe|Executables (*.exe)|*.exe"
+        $dlg.CheckFileExists = $true
+        if ($dlg.ShowDialog() -eq [System.Windows.Forms.DialogResult]::OK) {
+            $chosen = $dlg.FileName
+        }
+    } catch { }
+    if (-not $chosen) {
+        try {
+            $typed = Read-Host "Enter the full path to prismlauncher.exe (or press Enter to cancel)"
+            if ($typed) { $chosen = $typed.Trim().Trim('"') }
+        } catch { }
+    }
+    if ($chosen -and (Test-Path -LiteralPath $chosen -PathType Leaf)) {
+        try {
+            Set-Content -LiteralPath (Join-Path $Base ".prism-path.txt") -Value $chosen -Encoding ASCII
+            Write-Log "Saved PrismLauncher path to .prism-path.txt"
+        } catch { }
+        return $chosen
     }
     return $null
 }
@@ -197,6 +287,7 @@ function Copy-PrismAccounts {
 Update-Pack
 
 $Prism = Find-Prism
+if (-not $Prism) { $Prism = Prompt-ForPrism }
 if (-not $Prism) {
     throw "PrismLauncher not found. Install PrismLauncher, or set PRISM_LAUNCHER to prismlauncher.exe."
 }
