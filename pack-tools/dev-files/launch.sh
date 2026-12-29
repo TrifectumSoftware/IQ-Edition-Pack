@@ -236,12 +236,17 @@ awk -v jp="$JAVA_BIN" '
     in_general = 1
     print
     print "JavaPath=" jp
+    print "JoinServerOnLaunch=false"
+    print "JoinServerOnLaunchAddress="
+    print "JoinWorldOnLaunch="
     wrote_java = 1
     next
   }
   /^\[/ { in_general = 0 }
   in_general && /^JavaPath=/ { next }
-  in_general && /^JoinWorldOnLaunch=/ { print "JoinWorldOnLaunch="; next }
+  in_general && /^JoinServerOnLaunch=/ { next }
+  in_general && /^JoinServerOnLaunchAddress=/ { next }
+  in_general && /^JoinWorldOnLaunch=/ { next }
   { print }
   END { if (!wrote_java) exit 3 }
 ' "$INSTANCE_DIR/instance.cfg" > "$tmp_cfg" || { rm -f "$tmp_cfg"; die "Could not update generated instance.cfg"; }

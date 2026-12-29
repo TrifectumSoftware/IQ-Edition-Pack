@@ -354,15 +354,19 @@ foreach ($line in $lines) {
         $inGeneral = $true
         $newLines.Add($line)
         $newLines.Add("JavaPath=$JavaForPrism")
+        # Always force a normal title-screen start, even if an older root
+        # instance.cfg lacked these keys entirely.
+        $newLines.Add("JoinServerOnLaunch=false")
+        $newLines.Add("JoinServerOnLaunchAddress=")
+        $newLines.Add("JoinWorldOnLaunch=")
         $wroteJava = $true
         continue
     }
     if ($line -match '^\[') { $inGeneral = $false }
     if ($inGeneral -and $line -match '^JavaPath=') { continue }
-    if ($inGeneral -and $line -match '^JoinWorldOnLaunch=') {
-        $newLines.Add("JoinWorldOnLaunch=")
-        continue
-    }
+    if ($inGeneral -and $line -match '^JoinServerOnLaunch=') { continue }
+    if ($inGeneral -and $line -match '^JoinServerOnLaunchAddress=') { continue }
+    if ($inGeneral -and $line -match '^JoinWorldOnLaunch=') { continue }
     if ($inGeneral -and $line -match '^AutomaticJava=') {
         $newLines.Add("AutomaticJava=false")
         continue
