@@ -1,10 +1,6 @@
 {
     "url":  [
                 {
-                    "fileName":  "BetterQuesting-3.8.78-GTNH.jar",
-                    "url":  "https://github.com/GTNewHorizons/BetterQuesting/releases/download/3.8.78-GTNH/BetterQuesting-3.8.78-GTNH.jar"
-                },
-                {
                     "fileName":  "BetterLoadingScreen-1.7.13-GTNH.jar",
                     "url":  "https://github.com/GTNewHorizons/BetterLoadingScreen/releases/download/1.7.13-GTNH/BetterLoadingScreen-1.7.13-GTNH.jar"
                 },
