@@ -79,6 +79,9 @@
 !mods/worleycaves-1.6.jar
 !mods/zume-1.2.2.jar
 
+# Bundle ModDirector-downloaded mods so CI and importable builds match the pack
+!mods/*.jar
+
 config/mobsinfo/*.cache
 config/falsetweaks_userspecific.cfg
 
