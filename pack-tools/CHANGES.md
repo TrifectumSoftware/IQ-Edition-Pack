@@ -70,3 +70,4 @@
 - CI release now publishes both `IQ-Edition-Pack.zip` (PrismLauncher instance) and `IQ-Edition-Pack-CurseForge.zip` (CurseForge modpack, manifest + overrides); imported Prism instance is named `NTM IQ Edition Pack`
 - Bundle all 55 ModDirector-downloaded mods in git-LFS (120 jars total); CI Prism and CurseForge builds are self-contained and match the pack
 - CI release adds `IQ-Edition-Pack-Dev.zip`: Prism instance + bundled git/LFS repo + `launch.sh` / `launch.ps1` / `launch.bat` / `README-DEV.md`; sets up an isolated Prism root, auto-detects or downloads Java 25, configures JavaPath and launches offline; editable directly in `minecraft/` git repo
+- Default new worlds now use vanilla (`default`) generator instead of forcing RTG (RTG mod kept for existing RTG saves); default render distance 14 -> 8; instance prefers discrete GPU on hybrid laptops

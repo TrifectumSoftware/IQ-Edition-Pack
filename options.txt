@@ -3,7 +3,7 @@ mouseSensitivity:0.5
 fov:1.0
 gamma:0.04
 saturation:0.0
-renderDistance:14
+renderDistance:8
 guiScale:7.3
 particles:0
 bobView:true
