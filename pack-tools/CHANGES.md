@@ -63,3 +63,4 @@
 - config: `falsetweaks.cfg` `threadedChunkUpdates=false` (workaround for OpenComputers 1.13.9 RenderState mixin incompatibility)
 - **rple 2.2.3** -> **2.2.4** (FalseTweaks 4.4.6 OffhandMod API)
 - **journeymap 6.0.2** -> **6.0.10** (DataFixerUpper 10 compatibility)
+- Renderer swap: removed rple 2.2.4, falsetweaks 4.4.6, beddium 1.3.0-j25, lumi 1.2.1, chunkapi 0.8.3, mcpatcher 0.3.0; installed Angelica 2.2.62
