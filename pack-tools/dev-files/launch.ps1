@@ -1,0 +1,242 @@
+# Launch the NTM IQ Edition Pack dev workspace with PrismLauncher (Windows).
+# See README-DEV.md.
+$ErrorActionPreference = "Stop"
+
+$Base = Split-Path -Parent $MyInvocation.MyCommand.Path
+$InstanceId = "IQ-Edition-Pack"
+$PrismRoot = if ($env:DEV_PRISM_ROOT) { $env:DEV_PRISM_ROOT } else { Join-Path $Base ".dev-prism" }
+$InstanceDir = Join-Path $PrismRoot "instances\$InstanceId"
+$JavaDir = Join-Path $Base ".dev-java"
+$PlayerName = if ($env:DEV_USERNAME) { $env:DEV_USERNAME } else { "Dev" }
+
+function Write-Log([string]$Message) {
+    Write-Host "[IQ-Dev] $Message"
+}
+
+function Find-Prism {
+    $candidates = New-Object System.Collections.Generic.List[string]
+    if ($env:PRISM_LAUNCHER) { $candidates.Add($env:PRISM_LAUNCHER) }
+    foreach ($name in @("prismlauncher.exe", "PrismLauncher.exe", "prismlauncher", "PrismLauncher")) {
+        $cmd = Get-Command $name -ErrorAction SilentlyContinue
+        if ($cmd) { $candidates.Add($cmd.Source) }
+    }
+    if ($env:LOCALAPPDATA) {
+        $candidates.Add((Join-Path $env:LOCALAPPDATA "Programs\PrismLauncher\prismlauncher.exe"))
+        $candidates.Add((Join-Path $env:LOCALAPPDATA "Programs\PrismLauncher\PrismLauncher.exe"))
+    }
+    if ($env:APPDATA) {
+        $candidates.Add((Join-Path $env:APPDATA "PrismLauncher\prismlauncher.exe"))
+        $candidates.Add((Join-Path $env:APPDATA "PrismLauncher\PrismLauncher.exe"))
+    }
+    $candidates.Add("C:\Program Files\PrismLauncher\prismlauncher.exe")
+    $candidates.Add("C:\Program Files\PrismLauncher\PrismLauncher.exe")
+    $candidates.Add("C:\Program Files (x86)\PrismLauncher\prismlauncher.exe")
+    foreach ($c in $candidates) {
+        if ($c -and (Test-Path -LiteralPath $c -PathType Leaf)) { return $c }
+    }
+    return $null
+}
+
+function Get-JavaMajor([string]$Exe) {
+    if (-not (Test-Path -LiteralPath $Exe -PathType Leaf)) { return 0 }
+    try {
+        $out = & $Exe -version 2>&1 | Out-String
+    } catch {
+        return 0
+    }
+    if ($out -match 'version "(\d+)') { return [int]$Matches[1] }
+    return 0
+}
+
+function Find-Java25 {
+    $candidates = New-Object System.Collections.Generic.List[string]
+    if ($env:JAVA25_HOME) { $candidates.Add((Join-Path $env:JAVA25_HOME "bin\java.exe")) }
+    if ($env:JAVA_HOME) { $candidates.Add((Join-Path $env:JAVA_HOME "bin\java.exe")) }
+    $cmd = Get-Command java.exe -ErrorAction SilentlyContinue
+    if ($cmd) { $candidates.Add($cmd.Source) }
+    if (Test-Path -LiteralPath $JavaDir) {
+        Get-ChildItem -LiteralPath $JavaDir -Recurse -Filter "java.exe" -ErrorAction SilentlyContinue |
+            ForEach-Object { $candidates.Add($_.FullName) }
+    }
+    $prismBases = @()
+    if ($env:APPDATA) { $prismBases += (Join-Path $env:APPDATA "PrismLauncher") }
+    if ($env:LOCALAPPDATA) { $prismBases += (Join-Path $env:LOCALAPPDATA "Programs\PrismLauncher") }
+    foreach ($pb in $prismBases) {
+        $javaRoot = Join-Path $pb "java"
+        if (Test-Path -LiteralPath $javaRoot) {
+            Get-ChildItem -LiteralPath $javaRoot -Recurse -Filter "java.exe" -ErrorAction SilentlyContinue |
+                ForEach-Object { $candidates.Add($_.FullName) }
+        }
+    }
+    foreach ($c in $candidates) {
+        if ($c -and (Get-JavaMajor $c) -eq 25) { return $c }
+    }
+    return $null
+}
+
+function Install-Java25 {
+    $arch = if ($env:PROCESSOR_ARCHITECTURE -eq "ARM64") { "aarch64" } else { "x64" }
+    $url = "https://api.adoptium.net/v3/binary/latest/25/ga/windows/$arch/jre/hotspot/normal/eclipse"
+    New-Item -ItemType Directory -Force -Path $JavaDir | Out-Null
+    $zip = Join-Path $JavaDir "jre25.zip"
+    Write-Log "Java 25 not found; downloading Eclipse Temurin 25 JRE ($arch)..."
+    try {
+        [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
+    } catch { }
+    Invoke-WebRequest -Uri $url -OutFile $zip -UseBasicParsing
+    $dest = Join-Path $JavaDir "temurin-25"
+    if (Test-Path -LiteralPath $dest) { Remove-Item -LiteralPath $dest -Recurse -Force }
+    Expand-Archive -LiteralPath $zip -DestinationPath $dest -Force
+    Remove-Item -LiteralPath $zip -Force -ErrorAction SilentlyContinue
+    $java = Get-ChildItem -LiteralPath $dest -Recurse -Filter "java.exe" -ErrorAction SilentlyContinue |
+        Where-Object { $_.FullName -like "*\bin\java.exe" } | Select-Object -First 1
+    if (-not $java) { throw "Downloaded Java archive did not contain bin\java.exe" }
+    return $java.FullName
+}
+
+function Get-PrismDataDirs {
+    $dirs = @()
+    if ($env:APPDATA) { $dirs += (Join-Path $env:APPDATA "PrismLauncher") }
+    if ($env:LOCALAPPDATA) { $dirs += (Join-Path $env:LOCALAPPDATA "Programs\PrismLauncher") }
+    return $dirs
+}
+
+function Share-PrismCache([string]$Name) {
+    $target = Join-Path $PrismRoot $Name
+    if (Test-Path -LiteralPath $target) { return }
+    foreach ($base in (Get-PrismDataDirs)) {
+        $source = Join-Path $base $Name
+        if (Test-Path -LiteralPath $source -PathType Container) {
+            try {
+                New-Item -ItemType Junction -Path $target -Target $source | Out-Null
+                return
+            } catch { }
+        }
+    }
+    New-Item -ItemType Directory -Force -Path $target | Out-Null
+}
+
+function Write-PrismCfg {
+    $cfg = @"
+[General]
+ApplicationTheme=system
+AutomaticJavaDownload=true
+AutomaticJavaSwitch=true
+ConfigVersion=1.3
+IconTheme=flat_white
+IgnoreJavaWizard=true
+InstanceDir=instances
+JavaDir=java
+Language=en_US
+LastOfflinePlayerName=$PlayerName
+PastebinURL=
+SelectedInstance=$InstanceId
+ShowConsole=false
+ShowConsoleOnError=true
+SkipModpackUpdatePrompt=true
+UseSystemLocale=false
+UserAskedAboutAutomaticJavaDownload=true
+"@
+    Set-Content -LiteralPath (Join-Path $PrismRoot "prismlauncher.cfg") -Value $cfg -Encoding ASCII
+}
+
+function Copy-PrismAccounts {
+    $target = Join-Path $PrismRoot "accounts.json"
+    if ((Test-Path -LiteralPath $target) -and ((Get-Item -LiteralPath $target).Length -gt 0)) { return $true }
+    foreach ($base in (Get-PrismDataDirs)) {
+        $source = Join-Path $base "accounts.json"
+        if ((Test-Path -LiteralPath $source -PathType Leaf) -and ((Get-Item -LiteralPath $source).Length -gt 0)) {
+            Copy-Item -LiteralPath $source -Destination $target -Force
+            Write-Log "Using existing PrismLauncher account list: $source"
+            return $true
+        }
+    }
+    return $false
+}
+
+$Prism = Find-Prism
+if (-not $Prism) {
+    throw "PrismLauncher not found. Install PrismLauncher, or set PRISM_LAUNCHER to prismlauncher.exe."
+}
+
+$JavaExe = Find-Java25
+if (-not $JavaExe) { $JavaExe = Install-Java25 }
+if (-not $JavaExe) { throw "Unable to locate or install Java 25." }
+
+# Prefer javaw.exe for a windowed Prism launch when available.
+$JavaForPrism = $JavaExe
+$javaw = Join-Path (Split-Path -Parent $JavaExe) "javaw.exe"
+if (Test-Path -LiteralPath $javaw -PathType Leaf) { $JavaForPrism = $javaw }
+
+Write-Log "PrismLauncher: $Prism"
+Write-Log "Java 25: $JavaForPrism"
+
+New-Item -ItemType Directory -Force -Path (Join-Path $PrismRoot "instances") | Out-Null
+New-Item -ItemType Directory -Force -Path $InstanceDir | Out-Null
+Write-PrismCfg
+if (-not (Copy-PrismAccounts)) {
+    throw "No PrismLauncher Microsoft account found. Open PrismLauncher once, sign in, then run this script again."
+}
+foreach ($cache in @("assets", "libraries", "meta", "java", "icons", "themes", "translations", "catpacks", "iconthemes")) {
+    Share-PrismCache $cache
+}
+
+Copy-Item -LiteralPath (Join-Path $Base "instance.cfg") -Destination (Join-Path $InstanceDir "instance.cfg") -Force
+Copy-Item -LiteralPath (Join-Path $Base "mmc-pack.json") -Destination (Join-Path $InstanceDir "mmc-pack.json") -Force
+if (Test-Path -LiteralPath (Join-Path $Base ".packignore")) {
+    Copy-Item -LiteralPath (Join-Path $Base ".packignore") -Destination (Join-Path $InstanceDir ".packignore") -Force
+}
+
+foreach ($subdir in @("patches", "libraries")) {
+    $dst = Join-Path $InstanceDir $subdir
+    if (Test-Path -LiteralPath $dst) { Remove-Item -LiteralPath $dst -Recurse -Force }
+    Copy-Item -LiteralPath (Join-Path $Base $subdir) -Destination $dst -Recurse -Force
+}
+
+$McLink = Join-Path $InstanceDir "minecraft"
+if (Test-Path -LiteralPath $McLink) {
+    $item = Get-Item -LiteralPath $McLink -Force
+    if ($item.Attributes -band [System.IO.FileAttributes]::ReparsePoint) {
+        [System.IO.Directory]::Delete($McLink, $false)
+    } else {
+        Remove-Item -LiteralPath $McLink -Recurse -Force
+    }
+}
+try {
+    New-Item -ItemType Junction -Path $McLink -Target (Join-Path $Base "minecraft") | Out-Null
+} catch {
+    $mcTarget = Join-Path $Base "minecraft"
+    & cmd.exe /c "mklink /J `"$McLink`" `"$mcTarget`"" | Out-Null
+    if (-not (Test-Path -LiteralPath $McLink)) { throw "Could not create junction to minecraft workspace." }
+}
+
+# Configure Java 25 in the generated instance.cfg (do not modify tracked files).
+$cfgPath = Join-Path $InstanceDir "instance.cfg"
+$lines = (Get-Content -LiteralPath $cfgPath) | ForEach-Object { $_ }
+$newLines = New-Object System.Collections.Generic.List[string]
+$inGeneral = $false
+$wroteJava = $false
+foreach ($line in $lines) {
+    if ($line -eq "[General]") {
+        $inGeneral = $true
+        $newLines.Add($line)
+        $newLines.Add("JavaPath=$JavaForPrism")
+        $wroteJava = $true
+        continue
+    }
+    if ($line -match '^\[') { $inGeneral = $false }
+    if ($inGeneral -and $line -match '^JavaPath=') { continue }
+    if ($inGeneral -and $line -match '^AutomaticJava=') {
+        $newLines.Add("AutomaticJava=false")
+        continue
+    }
+    $newLines.Add($line)
+}
+if (-not $wroteJava) { throw "Could not update generated instance.cfg" }
+Set-Content -LiteralPath $cfgPath -Value $newLines -Encoding ASCII
+
+Write-Log "Workspace / git repo: $(Join-Path $Base 'minecraft')"
+Write-Log "Prism root: $PrismRoot"
+Write-Log "Launching as offline player '$PlayerName'..."
+& $Prism --dir $PrismRoot --launch $InstanceId --offline $PlayerName
+exit $LASTEXITCODE

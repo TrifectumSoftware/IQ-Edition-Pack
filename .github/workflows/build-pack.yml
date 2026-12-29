@@ -64,6 +64,16 @@ jobs:
             --version "${{ steps.version.outputs.version }}-build.${{ github.run_number }}"
           echo "zip=$cf" >> "$GITHUB_OUTPUT"
 
+      - name: Build dev workspace zip
+        id: builddev
+        shell: bash
+        run: |
+          dev="$RUNNER_TEMP/IQ-Edition-Pack-Dev.zip"
+          python pack-tools/build_dev_pack.py \
+            --prism-zip "${{ steps.build.outputs.zip }}" \
+            --output "$dev"
+          echo "zip=$dev" >> "$GITHUB_OUTPUT"
+
       - name: Upload zip artifact
         uses: actions/upload-artifact@v4
         with:
@@ -78,6 +88,13 @@ jobs:
           path: ${{ steps.buildcf.outputs.zip }}
           if-no-files-found: error
 
+      - name: Upload dev workspace artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: IQ-Edition-Pack-Dev
+          path: ${{ steps.builddev.outputs.zip }}
+          if-no-files-found: error
+
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
         with:
@@ -86,15 +103,16 @@ jobs:
           body: |
             Automatic per-commit prerelease build of commit `${{ github.sha }}`.
 
-            - `IQ-Edition-Pack.zip`: PrismLauncher instance (import into PrismLauncher/MultiMC)
-            - `IQ-Edition-Pack-CurseForge.zip`: CurseForge modpack (import into CurseForge)
+            - `IQ-Edition-Pack-Dev.zip`: **recommended** developer workspace — PrismLauncher instance + git repo + Linux/Windows launch scripts (`launch.sh` / `launch.bat` / `launch.ps1`); extracts, launches on its own (finds/downloads Java 25, configures Prism, edits live in `minecraft/` git repo)
+            - `IQ-Edition-Pack.zip`: PrismLauncher instance (manual import into PrismLauncher/MultiMC)
+            - `IQ-Edition-Pack-CurseForge.zip`: CurseForge modpack (manifest + overrides; experimental)
 
             Bundle notes:
-            - Mod-director bundle: config/mod-director/mods.bundle.json (auto-downloads at launch)
-            - Manual mods tracked in-repo
+            - All 120 mod jars bundled in git-LFS; no runtime ModDirector downloads needed
             - Includes libraries/lwjgl3ify-3.1.3-forgePatches.jar (local artifact)
           files: |
             ${{ steps.build.outputs.zip }}
             ${{ steps.buildcf.outputs.zip }}
+            ${{ steps.builddev.outputs.zip }}
           prerelease: true
           fail_on_unmatched_files: true
