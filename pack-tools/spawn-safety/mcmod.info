@@ -1,0 +1,11 @@
+[
+{
+  "modid": "iqspawnfix",
+  "name": "IQ Pack Spawn Fix",
+  "description": "Prevents spawning/falling into the void in the Overworld by moving the player to the surface.",
+  "version": "1.0",
+  "mcversion": "1.7.10",
+  "authorList": ["IQ Edition Pack"],
+  "dependencies": []
+}
+]
