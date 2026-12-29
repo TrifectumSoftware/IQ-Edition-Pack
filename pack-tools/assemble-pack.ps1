@@ -56,6 +56,18 @@ try {
     robocopy $repoRoot $mc /E /XD .codegraph .omo /NFL /NDL /NJH /NJS /NP | Out-Null
     if ($LASTEXITCODE -ge 8) { throw "robocopy failed with code $LASTEXITCODE" }
 
+    # Never ship CI credentials in the bundled git repo. actions/checkout leaves an
+    # [http "https://github.com/"] extraheader with a short-lived GITHUB_TOKEN in
+    # .git/config; once it expires, git fetch fails with "Invalid username or token"
+    # and prompts for auth even though the repository is public.
+    $gitConfig = Join-Path $mc ".git\config"
+    if (Test-Path -LiteralPath $gitConfig) {
+        $cfg = [System.IO.File]::ReadAllText($gitConfig)
+        $cfg = [System.Text.RegularExpressions.Regex]::Replace($cfg, '(?ms)^\[(http|credential)[^\]]*\]\r?\n(?:[ \t]+[^\r\n]*\r?\n)*', '')
+        $cfg = [System.Text.RegularExpressions.Regex]::Replace($cfg, '(?m)^\s*extraheader\s*=.*\r?\n', '')
+        [System.IO.File]::WriteAllText($gitConfig, $cfg)
+    }
+
     # ---- Build zip from staging ----
     # build-pack.ps1 throws on error; it is a script so it does not set $LASTEXITCODE.
     & (Join-Path $PSScriptRoot "build-pack.ps1") -InstanceDir $staging -Output $Output

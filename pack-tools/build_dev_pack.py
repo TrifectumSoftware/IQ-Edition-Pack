@@ -30,6 +30,16 @@ def main() -> None:
     dev_files = Path(args.dev_files).resolve()
     output.parent.mkdir(parents=True, exist_ok=True)
 
+    # Guard: the bundled git repo must not carry CI credentials (actions/checkout
+    # stores an ephemeral GITHUB_TOKEN in .git/config extraheader). An expired
+    # token makes every auto-update fetch fail with an auth error.
+    with zipfile.ZipFile(prism_zip) as zf:
+        for name in ("minecraft/.git/config", ".git/config"):
+            if name in zf.namelist():
+                cfg = zf.read(name).decode("utf-8", "replace")
+                if "extraheader" in cfg.lower() or "authorization:" in cfg.lower():
+                    raise SystemExit(f"refusing to ship credentials in {name}")
+
     shutil.copyfile(prism_zip, output)
 
     added = 0
