@@ -61,3 +61,5 @@
 - **falsetweaks 4.4.3** -> **4.4.6**
 - **beddium 1.2.5-j25** -> **1.3.0-j25**
 - config: `falsetweaks.cfg` `threadedChunkUpdates=false` (workaround for OpenComputers 1.13.9 RenderState mixin incompatibility)
+- **rple 2.2.3** -> **2.2.4** (FalseTweaks 4.4.6 OffhandMod API)
+- **journeymap 6.0.2** -> **6.0.10** (DataFixerUpper 10 compatibility)
