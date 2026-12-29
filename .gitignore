@@ -121,3 +121,7 @@ $RECYCLE.BIN/
 .idea
 
 pack-tools/__pycache__/
+
+# Dev workspace launch scripts (shell/batch are otherwise ignored globally)
+!pack-tools/dev-files/launch.sh
+!pack-tools/dev-files/launch.bat
