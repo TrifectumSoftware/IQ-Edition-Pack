@@ -28,7 +28,7 @@ function Update-Pack {
     $ErrorActionPreference = "Continue"
     $env:GIT_TERMINAL_PROMPT = "0"
     try {
-        $null = & git -C $repo fetch --quiet origin main 2>&1
+        $null = & git -c credential.helper= -C $repo fetch --quiet origin main 2>&1
         if ($LASTEXITCODE -ne 0) {
             Write-Log "Auto-update check failed (offline or git auth unavailable); continuing with local pack."
             return

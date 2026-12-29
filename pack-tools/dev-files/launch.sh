@@ -22,7 +22,7 @@ auto_update_pack() {
     return 0
   fi
   log "Checking for pack updates from origin/main..."
-  if ! GIT_TERMINAL_PROMPT=0 git -C "$repo" fetch --quiet origin main 2>/dev/null; then
+  if ! GIT_TERMINAL_PROMPT=0 git -c credential.helper= -C "$repo" fetch --quiet origin main 2>/dev/null; then
     log "Auto-update check failed (offline or git auth unavailable); continuing with local pack."
     return 0
   fi
