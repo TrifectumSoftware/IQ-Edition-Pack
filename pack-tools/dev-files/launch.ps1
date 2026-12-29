@@ -22,24 +22,34 @@ function Update-Pack {
         return
     }
     Write-Log "Checking for pack updates from origin/main..."
-    & git -C $repo fetch --quiet origin main 2>$null
-    if ($LASTEXITCODE -ne 0) {
-        Write-Log "Auto-update check failed (offline?); continuing with local pack."
-        return
-    }
-    $oldSha = (& git -C $repo rev-parse HEAD 2>$null | Out-String).Trim()
-    $newSha = (& git -C $repo rev-parse FETCH_HEAD 2>$null | Out-String).Trim()
-    if (-not $newSha -or $oldSha -eq $newSha) {
-        $desc = (& git -C $repo log -1 --format="%h %s" 2>$null | Out-String).Trim()
-        Write-Log "Pack is up to date ($desc)."
-        return
-    }
-    & git -C $repo merge --ff-only --quiet FETCH_HEAD 2>$null
-    if ($LASTEXITCODE -eq 0) {
-        $desc = (& git -C $repo log -1 --format="%h %s" 2>$null | Out-String).Trim()
-        Write-Log "Updated pack to $desc."
-    } else {
-        Write-Log "Update available, but local changes conflict; skipping auto-update. Run .\update.ps1 -Force to update and back up your changes."
+    # Never let a failed fetch (offline, auth prompt, network) abort the launch.
+    $prevEap = $ErrorActionPreference
+    $prevPrompt = $env:GIT_TERMINAL_PROMPT
+    $ErrorActionPreference = "Continue"
+    $env:GIT_TERMINAL_PROMPT = "0"
+    try {
+        $null = & git -C $repo fetch --quiet origin main 2>&1
+        if ($LASTEXITCODE -ne 0) {
+            Write-Log "Auto-update check failed (offline or git auth unavailable); continuing with local pack."
+            return
+        }
+        $oldSha = (& git -C $repo rev-parse HEAD 2>$null | Out-String).Trim()
+        $newSha = (& git -C $repo rev-parse FETCH_HEAD 2>$null | Out-String).Trim()
+        if (-not $newSha -or $oldSha -eq $newSha) {
+            $desc = (& git -C $repo log -1 --format="%h %s" 2>$null | Out-String).Trim()
+            Write-Log "Pack is up to date ($desc)."
+            return
+        }
+        $null = & git -C $repo merge --ff-only --quiet FETCH_HEAD 2>&1
+        if ($LASTEXITCODE -eq 0) {
+            $desc = (& git -C $repo log -1 --format="%h %s" 2>$null | Out-String).Trim()
+            Write-Log "Updated pack to $desc."
+        } else {
+            Write-Log "Update available, but local changes conflict; skipping auto-update. Run .\update.ps1 -Force to update and back up your changes."
+        }
+    } finally {
+        $ErrorActionPreference = $prevEap
+        if ($null -eq $prevPrompt) { Remove-Item Env:GIT_TERMINAL_PROMPT -ErrorAction SilentlyContinue } else { $env:GIT_TERMINAL_PROMPT = $prevPrompt }
     }
 }
 

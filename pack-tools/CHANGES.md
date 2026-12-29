@@ -73,3 +73,4 @@
 - Default new worlds now use vanilla (`default`) generator instead of forcing RTG (RTG mod kept for existing RTG saves); default render distance 14 -> 8; instance prefers discrete GPU on hybrid laptops
 - Fix new-world default generator (vanilla default), render distance 8, UseDiscreteGpu, explicit `JoinWorldOnLaunch=` (normal title screen), GUI scale default 2.0 (RightProperGUIScale caps above display max), dev zip auto-updates from origin/main with update.sh/update.ps1
 - Fix creative flight: Mycelium `creativeNoclip=false` (no longer fly through terrain/blocks), Et Futurum `creativeFlightVerticalModifier` 1.0 -> 2.0 to match horizontal boost (hold sprint while flying for boosted vertical speed)
+- Dev launcher auto-update is now non-fatal on Windows: git fetch/merge stderr and auth/network failures are suppressed and never abort the launch (keeps running with local pack).
