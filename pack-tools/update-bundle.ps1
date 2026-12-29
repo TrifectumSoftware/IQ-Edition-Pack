@@ -39,7 +39,7 @@ function Get-LatestGithubJar {
     }
 
     # Main jar = .jar that is not dev/sources/api/javadoc/forgePatches/multimc
-    $skipSuffixes = @("-dev.jar", "-sources.jar", "-api.jar", "-api2.jar", "-javadoc.jar", "-forgePatches.jar")
+    $skipSuffixes = @("-dev.jar", "-dev-preshadow.jar", "-sources.jar", "-api.jar", "-api2.jar", "-javadoc.jar", "-forgePatches.jar", "-predowngrade.jar", "-api-predowngrade.jar")
     $asset = $null
     foreach ($a in $rel.assets) {
         if (-not $a.name.EndsWith(".jar")) { continue }
