@@ -67,3 +67,4 @@
 - UniMixins 0.3.1 -> 0.3.2 (Java 21 early/late mixin support for Angelica 2.2.62)
 - **NTM: IQ Edition** updated to latest local reobfuscated build (`1.0.27_X5771_H261`, 5810 classes, built 2026-12-29 from the IQ Edition source working tree)
 - **Questbook** updated from Simmtronics SSD `NTMPack` instance (2026-10-12): 22 quest lines, 414 quest JSON files (new Bronze, Color Tool, Free Cursor Mode, Infotab, Steam Press, Midgame machines, Helldivers and NoQuestLine quests)
+- CI release now publishes both `IQ-Edition-Pack.zip` (PrismLauncher instance) and `IQ-Edition-Pack-CurseForge.zip` (CurseForge modpack, manifest + overrides); imported Prism instance is named `NTM IQ Edition Pack`
