@@ -100,6 +100,122 @@ repair_pack_update() {
   return 0
 }
 
+urlencode_seg() {
+  local s="$1" out="" c i hex
+  local LC_ALL=C
+  for ((i=0; i<${#s}; i++)); do
+    c="${s:i:1}"
+    case "$c" in
+      [a-zA-Z0-9._~-]) out+="$c" ;;
+      *) printf -v hex '%%%02X' "'$c"; out+="$hex" ;;
+    esac
+  done
+  printf '%s' "$out"
+}
+
+urlencode_path() {
+  local rest="$1" out="" seg
+  while [[ "$rest" == */* ]]; do
+    seg="${rest%%/*}"
+    rest="${rest#*/}"
+    out+="$(urlencode_seg "$seg")/"
+  done
+  out+="$(urlencode_seg "$rest")"
+  printf '%s' "$out"
+}
+
+manual_pack_update() {
+  local repo="$1" old="$2" new="$3"
+  local stamp backup untracked local_quest old_head mb line st rel is_quest dest enc raw media url blob_size tmp
+  local -A local_modified=()
+  stamp="$(date +%Y%m%d-%H%M%S)"
+  backup="$BASE/.dev-update-backups/$stamp"
+  untracked="$backup/untracked"
+  local_quest="$backup/local-quest"
+  mkdir -p "$untracked" "$local_quest"
+  git -C "$repo" diff HEAD --binary > "$backup/local.patch" 2>/dev/null || true
+  git -C "$repo" status --porcelain > "$backup/status.txt" 2>/dev/null || true
+  old_head="$(git -C "$repo" rev-parse HEAD 2>/dev/null || true)"
+  [ -n "$old_head" ] && git -C "$repo" branch -f "update-backup-$stamp" "$old_head" 2>/dev/null || true
+  [ -f "$repo/options.txt" ] && cp "$repo/options.txt" "$backup/options.txt" 2>/dev/null || true
+  while IFS= read -r -d '' rel; do
+    [ -n "$rel" ] || continue
+    mkdir -p "$(dirname "$untracked/$rel")"
+    cp "$repo/$rel" "$untracked/$rel" 2>/dev/null || true
+  done < <(git -C "$repo" ls-files -z --others --exclude-standard 2>/dev/null)
+  for qname in DefaultQuests resources DefaultQuests.json.gz DefaultQuests.json; do
+    if [ -e "$repo/config/betterquesting/$qname" ]; then
+      cp -a "$repo/config/betterquesting/$qname" "$local_quest/" 2>/dev/null || true
+    fi
+  done
+  local quest_paths=(
+    "config/betterquesting/DefaultQuests"
+    "config/betterquesting/resources"
+    "config/betterquesting/DefaultQuests.json.gz"
+    "config/betterquesting/DefaultQuests.json"
+  )
+  mb="$(git -C "$repo" merge-base HEAD "$new" 2>/dev/null || true)"
+  if [ -n "$mb" ]; then
+    while IFS= read -r rel; do
+      [ -n "$rel" ] && local_modified["$rel"]=1
+    done < <(git -C "$repo" diff --name-only "$mb" HEAD -- "${quest_paths[@]}" 2>/dev/null)
+  fi
+  while IFS= read -r rel; do
+    [ -n "$rel" ] && local_modified["$rel"]=1
+  done < <(git -C "$repo" diff --name-only HEAD -- "${quest_paths[@]}" 2>/dev/null)
+  while IFS=$'\t' read -r st rel; do
+    [ -n "$rel" ] || continue
+    st="${st:0:1}"
+    is_quest=0
+    case "$rel" in
+      config/betterquesting/DefaultQuests*|config/betterquesting/resources*|config/betterquesting/DefaultQuests.json.gz|config/betterquesting/DefaultQuests.json) is_quest=1 ;;
+    esac
+    if [ "$is_quest" = "1" ] && [ -n "${local_modified[$rel]:-}" ]; then continue; fi
+    [ "$rel" = "options.txt" ] && continue
+    dest="$repo/$rel"
+    if [ "$st" = "D" ]; then
+      rm -f "$dest" 2>/dev/null || true
+      continue
+    fi
+    enc="$(urlencode_path "$rel")"
+    raw="https://raw.githubusercontent.com/TrifectumSoftware/IQ-Edition-Pack/$new/$enc"
+    media="https://media.githubusercontent.com/media/TrifectumSoftware/IQ-Edition-Pack/$new/$enc"
+    url="$raw"
+    blob_size="$(git -C "$repo" cat-file -s "$new:$rel" 2>/dev/null || echo 0)"
+    if [ "$blob_size" -lt 300 ] 2>/dev/null && git -C "$repo" cat-file blob "$new:$rel" 2>/dev/null | head -c 60 | grep -q '^version https://git-lfs.github.com/spec/v1'; then
+      url="$media"
+    fi
+    mkdir -p "$(dirname "$dest")"
+    tmp="$dest.iqupdate"
+    if ! curl -fsSL --retry 3 --connect-timeout 20 -o "$tmp" "$url"; then
+      rm -f "$tmp"
+      return 1
+    fi
+    if [ "$(wc -c < "$tmp")" -lt 300 ] && grep -q '^version https://git-lfs.github.com/spec/v1' "$tmp" 2>/dev/null; then
+      if ! curl -fsSL --retry 3 --connect-timeout 20 -o "$tmp" "$media"; then
+        rm -f "$tmp"
+        return 1
+      fi
+    fi
+    mv -f "$tmp" "$dest"
+  done < <(git -C "$repo" diff --name-status --no-renames "$old" "$new" 2>/dev/null)
+  git -C "$repo" reset --mixed --quiet "$new" 2>/dev/null
+}
+
+has_lfs_pointers() {
+  local repo="$1" old="$2" new="$3" rel f size
+  while IFS= read -r rel; do
+    [ -n "$rel" ] || continue
+    f="$repo/$rel"
+    [ -f "$f" ] || continue
+    size="$(wc -c < "$f" 2>/dev/null || echo 0)"
+    if [ "$size" -lt 300 ] && grep -q '^version https://git-lfs.github.com/spec/v1' "$f" 2>/dev/null; then
+      return 0
+    fi
+  done < <(git -C "$repo" diff --name-only "$old" "$new" 2>/dev/null)
+  return 1
+}
+
 auto_update_pack() {
   if [ "${DEV_AUTO_UPDATE:-1}" = "0" ]; then return 0; fi
   local repo="$BASE/minecraft"
@@ -121,12 +237,40 @@ auto_update_pack() {
     sync_launcher_files
     return 0
   fi
+  if ! git lfs version >/dev/null 2>&1; then
+    log "git-lfs not detected; downloading updated pack files directly..."
+    if manual_pack_update "$repo" "$old_sha" "$new_sha"; then
+      log "Updated pack to $(git -C "$repo" log -1 --format='%h %s' 2>/dev/null || echo unknown) (local quest changes preserved)."
+    else
+      log "Direct pack update failed; check your network connection and try again."
+    fi
+    sync_launcher_files
+    return 0
+  fi
   if git -C "$repo" merge --ff-only --quiet FETCH_HEAD 2>/dev/null; then
-    log "Updated pack to $(git -C "$repo" log -1 --format='%h %s')."
+    if has_lfs_pointers "$repo" "$old_sha" "$new_sha"; then
+      log "Pack files were checked out as git-lfs pointers; downloading real files directly..."
+      if manual_pack_update "$repo" "$old_sha" "$new_sha"; then
+        log "Updated pack to $(git -C "$repo" log -1 --format='%h %s' 2>/dev/null || echo unknown) (local quest changes preserved)."
+      else
+        log "Direct pack update failed; check your network connection and try again."
+      fi
+    else
+      log "Updated pack to $(git -C "$repo" log -1 --format='%h %s')."
+    fi
   else
     log "Local changes or commits conflict with the update; backing them up and resetting pack files to latest..."
     if repair_pack_update "$repo"; then
-      log "Recovered pack to $(git -C "$repo" log -1 --format='%h %s' 2>/dev/null || echo unknown) (worlds and screenshots untouched; backup in .dev-update-backups)."
+      if has_lfs_pointers "$repo" "$old_sha" "$new_sha"; then
+        log "Pack files were checked out as git-lfs pointers; downloading real files directly..."
+        if manual_pack_update "$repo" "$old_sha" "$new_sha"; then
+          log "Updated pack to $(git -C "$repo" log -1 --format='%h %s' 2>/dev/null || echo unknown) (local quest changes preserved)."
+        else
+          log "Direct pack update failed; check your network connection and try again."
+        fi
+      else
+        log "Recovered pack to $(git -C "$repo" log -1 --format='%h %s' 2>/dev/null || echo unknown) (worlds and screenshots untouched; backup in .dev-update-backups)."
+      fi
     else
       log "Automatic update recovery failed; see .dev-update-backups for your local changes."
     fi

@@ -57,7 +57,10 @@ update, the launcher automatically backs them up to `.dev-update-backups/`
 latest commit. Local quest edits under `config/betterquesting/DefaultQuests`,
 `resources`, and `DefaultQuests*.json*` are reapplied with a 3-way merge; on a
 same-file conflict the local version wins and the backup copy stays in
-`.dev-update-backups/<timestamp>/`. The launcher scripts also refresh themselves
+`.dev-update-backups/<timestamp>/`. If `git-lfs` is missing (or files come
+back as LFS pointers), the launcher downloads the changed pack files directly
+from GitHub, including the real jars, without requiring `git-lfs`; local quest
+edits and `options.txt` are kept. The launcher scripts also refresh themselves
 from `minecraft/pack-tools/dev-files` after updates.
 
 Manual update scripts in the workspace root:
@@ -70,9 +73,9 @@ powershell -ExecutionPolicy Bypass -File .\update.ps1 -Force   # reset to latest
 ```
 
 Set `DEV_AUTO_UPDATE=0` to disable the launch-time update check. Updated files
-include mods, configs, quests, and the latest NTM: IQ Edition jar. (The tiny
-root launcher scripts themselves are replaced only by downloading a newer dev
-zip; all pack content and launcher internals under `minecraft/` update via git.)
+include mods, configs, quests, and the latest NTM: IQ Edition jar. Root launcher
+scripts refresh themselves from `minecraft/pack-tools/dev-files` after a
+successful update, so a one-time script replacement is enough.
 
 ## Editing and committing
 

@@ -144,6 +144,158 @@ function Repair-PackUpdate {
     return $true
 }
 
+function Get-PackFile([string]$Url, [string]$Dest) {
+    $curl = Get-Command curl.exe -ErrorAction SilentlyContinue
+    if ($curl) {
+        $null = & $curl.Source -fsSL --retry 3 --connect-timeout 20 --max-time 300 -o $Dest $Url 2>$null
+        return ($LASTEXITCODE -eq 0)
+    }
+    try {
+        Invoke-WebRequest -Uri $Url -OutFile $Dest -UseBasicParsing -TimeoutSec 60 -ErrorAction Stop
+        return $true
+    } catch {
+        return $false
+    }
+}
+
+function Manual-PackUpdate {
+    param([string]$Repo, [string]$OldSha, [string]$NewSha)
+    $stamp = Get-Date -Format "yyyyMMdd-HHmmss"
+    $backup = Join-Path $Base ".dev-update-backups\$stamp"
+    $untrackedDir = Join-Path $backup "untracked"
+    $localQuest = Join-Path $backup "local-quest"
+    New-Item -ItemType Directory -Force -Path $untrackedDir | Out-Null
+    New-Item -ItemType Directory -Force -Path $localQuest | Out-Null
+    $utf8 = New-Object System.Text.UTF8Encoding($false)
+    $diff = (& git -C $Repo diff HEAD --binary 2>$null | Out-String)
+    [System.IO.File]::WriteAllText((Join-Path $backup "local.patch"), $diff, $utf8)
+    $status = (& git -C $Repo status --porcelain 2>$null | Out-String)
+    [System.IO.File]::WriteAllText((Join-Path $backup "status.txt"), $status, $utf8)
+    $oldHead = (& git -C $Repo rev-parse HEAD 2>$null | Out-String).Trim()
+    if ($oldHead) { $null = & git -C $Repo branch -f "update-backup-$stamp" $oldHead 2>&1 }
+    $optionsFile = Join-Path $Repo "options.txt"
+    if (Test-Path -LiteralPath $optionsFile -PathType Leaf) {
+        Copy-Item -LiteralPath $optionsFile -Destination (Join-Path $backup "options.txt") -Force
+    }
+    $untracked = @(& git -C $Repo ls-files --others --exclude-standard 2>$null)
+    foreach ($rel in $untracked) {
+        if (-not $rel) { continue }
+        $src = Join-Path $Repo $rel
+        $dst = Join-Path $untrackedDir $rel
+        if (Test-Path -LiteralPath $src -PathType Leaf) {
+            $parent = Split-Path -Parent $dst
+            if ($parent -and -not (Test-Path -LiteralPath $parent)) { New-Item -ItemType Directory -Force -Path $parent | Out-Null }
+            try { Copy-Item -LiteralPath $src -Destination $dst -Force } catch { }
+        }
+    }
+    foreach ($qname in @("DefaultQuests","resources")) {
+        $qsrc = Join-Path (Join-Path $Repo "config\betterquesting") $qname
+        if (Test-Path -LiteralPath $qsrc -PathType Container) {
+            try { Copy-Item -LiteralPath $qsrc -Destination (Join-Path $localQuest $qname) -Recurse -Force } catch { }
+        }
+    }
+    foreach ($qfile in @("DefaultQuests.json.gz","DefaultQuests.json")) {
+        $qsrc = Join-Path (Join-Path $Repo "config\betterquesting") $qfile
+        if (Test-Path -LiteralPath $qsrc -PathType Leaf) {
+            try { Copy-Item -LiteralPath $qsrc -Destination (Join-Path $localQuest $qfile) -Force } catch { }
+        }
+    }
+    $questPrefixes = @("config/betterquesting/DefaultQuests", "config/betterquesting/resources")
+    $localModified = New-Object 'System.Collections.Generic.HashSet[string]'
+    $mb = (& git -C $Repo merge-base HEAD $NewSha 2>$null | Out-String).Trim()
+    if ($mb) {
+        foreach ($p in @(& git -C $Repo diff --name-only $mb HEAD -- "config/betterquesting/DefaultQuests" "config/betterquesting/resources" "config/betterquesting/DefaultQuests.json.gz" "config/betterquesting/DefaultQuests.json" 2>$null)) {
+            if ($p) { $null = $localModified.Add($p) }
+        }
+    }
+    foreach ($p in @(& git -C $Repo diff --name-only HEAD -- "config/betterquesting/DefaultQuests" "config/betterquesting/resources" "config/betterquesting/DefaultQuests.json.gz" "config/betterquesting/DefaultQuests.json" 2>$null)) {
+        if ($p) { $null = $localModified.Add($p) }
+    }
+    [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
+    $prevProgress = $ProgressPreference
+    $ProgressPreference = "SilentlyContinue"
+    $diffLines = @(& git -C $Repo diff --name-status --no-renames $OldSha $NewSha 2>$null)
+    $failed = $false
+    foreach ($line in $diffLines) {
+        if (-not $line) { continue }
+        $parts = $line -split "`t", 2
+        if ($parts.Length -lt 2) { continue }
+        $st = $parts[0].Substring(0, 1)
+        $rel = $parts[1]
+        $isQuest = $false
+        foreach ($pref in $questPrefixes) { if ($rel.StartsWith($pref)) { $isQuest = $true } }
+        if ($rel -eq "config/betterquesting/DefaultQuests.json.gz" -or $rel -eq "config/betterquesting/DefaultQuests.json") { $isQuest = $true }
+        if ($isQuest -and $localModified.Contains($rel)) { continue }
+        if ($rel -eq "options.txt") { continue }
+        $dest = Join-Path $Repo $rel
+        if ($st -eq "D") {
+            if (Test-Path -LiteralPath $dest -PathType Leaf) {
+                try { Remove-Item -LiteralPath $dest -Force } catch { }
+            }
+            continue
+        }
+        $enc = (($rel -split '/') | ForEach-Object { [uri]::EscapeDataString($_) }) -join '/'
+        $rawUrl = "https://raw.githubusercontent.com/TrifectumSoftware/IQ-Edition-Pack/$NewSha/$enc"
+        $mediaUrl = "https://media.githubusercontent.com/media/TrifectumSoftware/IQ-Edition-Pack/$NewSha/$enc"
+        $useLfs = $false
+        try {
+            $sizeTxt = (& git -C $Repo cat-file -s "${NewSha}:${rel}" 2>$null | Out-String).Trim()
+            $blobSize = 0
+            if ($sizeTxt -and [int]::TryParse($sizeTxt, [ref]$blobSize) -and $blobSize -lt 300) {
+                $blob = (& git -C $Repo cat-file blob "${NewSha}:${rel}" 2>$null | Out-String)
+                if ($blob.StartsWith("version https://git-lfs.github.com/spec/v1")) { $useLfs = $true }
+            }
+        } catch { }
+        $url = if ($useLfs) { $mediaUrl } else { $rawUrl }
+        $parent = Split-Path -Parent $dest
+        if ($parent -and -not (Test-Path -LiteralPath $parent)) { New-Item -ItemType Directory -Force -Path $parent | Out-Null }
+        $tmp = "$dest.iqupdate"
+        try {
+            $ok = $false
+            for ($attempt = 1; $attempt -le 3 -and -not $ok; $attempt++) {
+                if (Get-PackFile $url $tmp) { $ok = $true } else { Start-Sleep -Seconds 2 }
+            }
+            if (-not $ok) { throw "download failed" }
+            $bytes = [System.IO.File]::ReadAllBytes($tmp)
+            $isLfs = $false
+            if ($bytes.Length -lt 300) {
+                $txt = [System.Text.Encoding]::ASCII.GetString($bytes)
+                if ($txt.StartsWith("version https://git-lfs.github.com/spec/v1")) { $isLfs = $true }
+            }
+            if ($isLfs -and -not $useLfs) {
+                $ok = $false
+                for ($attempt = 1; $attempt -le 3 -and -not $ok; $attempt++) {
+                    if (Get-PackFile $mediaUrl $tmp) { $ok = $true } else { Start-Sleep -Seconds 2 }
+                }
+                if (-not $ok) { throw "download failed" }
+            }
+            Move-Item -LiteralPath $tmp -Destination $dest -Force
+        } catch {
+            $failed = $true
+            if (Test-Path -LiteralPath $tmp) { Remove-Item -LiteralPath $tmp -Force -ErrorAction SilentlyContinue }
+        }
+    }
+    $ProgressPreference = $prevProgress
+    if ($failed) { return $false }
+    $null = & git -C $Repo reset --mixed --quiet $NewSha 2>&1
+    return ($LASTEXITCODE -eq 0)
+}
+
+function Test-PackLfsPointers([string]$Repo, [string]$OldSha, [string]$NewSha) {
+    $paths = @(& git -C $Repo diff --name-only $OldSha $NewSha 2>$null)
+    foreach ($rel in $paths) {
+        if (-not $rel) { continue }
+        $f = Join-Path $Repo $rel
+        if (-not (Test-Path -LiteralPath $f -PathType Leaf)) { continue }
+        try {
+            if ((Get-Item -LiteralPath $f).Length -ge 300) { continue }
+            $t = [System.IO.File]::ReadAllText($f)
+            if ($t.StartsWith("version https://git-lfs.github.com/spec/v1")) { return $true }
+        } catch { }
+    }
+    return $false
+}
+
 function Update-Pack {
     if ($env:DEV_AUTO_UPDATE -eq "0") { return }
     $repo = Join-Path $Base "minecraft"
@@ -172,15 +324,49 @@ function Update-Pack {
             Sync-LauncherFiles
             return
         }
+        $lfsOk = $false
+        try {
+            $null = & git lfs version 2>$null
+            if ($LASTEXITCODE -eq 0) { $lfsOk = $true }
+        } catch { }
+        if (-not $lfsOk) {
+            Write-Log "git-lfs not detected; downloading updated pack files directly..."
+            if (Manual-PackUpdate $repo $oldSha $newSha) {
+                $desc = (& git -C $repo log -1 --format="%h %s" 2>$null | Out-String).Trim()
+                Write-Log "Updated pack to $desc (local quest changes preserved)."
+            } else {
+                Write-Log "Direct pack update failed; check your network connection and try again."
+            }
+            Sync-LauncherFiles
+            return
+        }
         $null = & git -C $repo merge --ff-only --quiet FETCH_HEAD 2>&1
         if ($LASTEXITCODE -eq 0) {
             $desc = (& git -C $repo log -1 --format="%h %s" 2>$null | Out-String).Trim()
-            Write-Log "Updated pack to $desc."
+            if (Test-PackLfsPointers $repo $oldSha $newSha) {
+                Write-Log "Pack files were checked out as git-lfs pointers; downloading real files directly..."
+                if (Manual-PackUpdate $repo $oldSha $newSha) {
+                    Write-Log "Updated pack to $desc (local quest changes preserved)."
+                } else {
+                    Write-Log "Direct pack update failed; check your network connection and try again."
+                }
+            } else {
+                Write-Log "Updated pack to $desc."
+            }
         } else {
             Write-Log "Local changes or commits conflict with the update; backing them up and resetting pack files to latest..."
             if (Repair-PackUpdate) {
                 $desc = (& git -C $repo log -1 --format="%h %s" 2>$null | Out-String).Trim()
-                Write-Log "Recovered pack to $desc (worlds and screenshots untouched; backup in .dev-update-backups)."
+                if (Test-PackLfsPointers $repo $oldSha $newSha) {
+                    Write-Log "Pack files were checked out as git-lfs pointers; downloading real files directly..."
+                    if (Manual-PackUpdate $repo $oldSha $newSha) {
+                        Write-Log "Updated pack to $desc (local quest changes preserved)."
+                    } else {
+                        Write-Log "Direct pack update failed; check your network connection and try again."
+                    }
+                } else {
+                    Write-Log "Recovered pack to $desc (worlds and screenshots untouched; backup in .dev-update-backups)."
+                }
             } else {
                 Write-Log "Automatic update recovery failed; see .dev-update-backups for your local changes."
             }
