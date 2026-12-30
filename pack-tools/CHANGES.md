@@ -81,3 +81,4 @@
 - GUI scale: launch maximized (fallback window 1280x720) and lower RightProperGUIScale MIN_SCALED_WIDTH/MIN_SCALED_HEIGHT to 256x180, GUI_SCALE_MAX 6.0. Root cause of "changing GUI scale does nothing": default 854x480 window capped effective scale at min(854/320, 480/240)=2.0, equal to default 2.0, so increasing it did nothing.
 - Update IQQuesting build 3.8.86-GTNH-master.8+6cbc960989
 - Update IQQuesting build 3.8.86-GTNH-master.10+3f08617998
+- Update IQQuesting build 3.8.86-GTNH-master.11+733f07ba53
