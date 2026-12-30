@@ -30,6 +30,24 @@ function Sync-LauncherFiles {
     }
 }
 
+function Write-PatchFile([string]$Path, [string]$Text) {
+    [System.IO.File]::WriteAllText($Path, $Text, (New-Object System.Text.UTF8Encoding($false)))
+}
+
+function Get-QuestDiff([string]$Repo, [string]$RevSpec) {
+    $paths = @(
+        "config/betterquesting/DefaultQuests",
+        "config/betterquesting/resources",
+        "config/betterquesting/DefaultQuests.json.gz",
+        "config/betterquesting/DefaultQuests.json"
+    )
+    $gitArgs = @("-C", $Repo, "diff", "--binary")
+    if ($RevSpec) { $gitArgs += $RevSpec }
+    $gitArgs += "--"
+    $gitArgs += $paths
+    return (& git @gitArgs 2>$null | Out-String)
+}
+
 function Repair-PackUpdate {
     $repo = Join-Path $Base "minecraft"
     $stamp = Get-Date -Format "yyyyMMdd-HHmmss"
@@ -58,6 +76,25 @@ function Repair-PackUpdate {
             try { Copy-Item -LiteralPath $src -Destination $dst -Force } catch { }
         }
     }
+    $localQuest = Join-Path $backup "local-quest"
+    New-Item -ItemType Directory -Force -Path $localQuest | Out-Null
+    foreach ($qname in @("DefaultQuests","resources")) {
+        $qsrc = Join-Path (Join-Path $repo "config\betterquesting") $qname
+        if (Test-Path -LiteralPath $qsrc -PathType Container) {
+            try { Copy-Item -LiteralPath $qsrc -Destination (Join-Path $localQuest $qname) -Recurse -Force } catch { }
+        }
+    }
+    foreach ($qfile in @("DefaultQuests.json.gz","DefaultQuests.json")) {
+        $qsrc = Join-Path (Join-Path $repo "config\betterquesting") $qfile
+        if (Test-Path -LiteralPath $qsrc -PathType Leaf) {
+            try { Copy-Item -LiteralPath $qsrc -Destination (Join-Path $localQuest $qfile) -Force } catch { }
+        }
+    }
+    $mergeBase = (& git -C $repo merge-base HEAD FETCH_HEAD 2>$null | Out-String).Trim()
+    if ($mergeBase -and $mergeBase -ne $oldHead) {
+        Write-PatchFile (Join-Path $backup "quest-committed.patch") (Get-QuestDiff $repo "$mergeBase..HEAD")
+    }
+    Write-PatchFile (Join-Path $backup "quest-working.patch") (Get-QuestDiff $repo "")
     $null = & git -C $repo reset --hard --quiet FETCH_HEAD 2>&1
     if ($LASTEXITCODE -ne 0) {
         $null = & git -C $repo clean -fd --quiet 2>&1
@@ -65,6 +102,29 @@ function Repair-PackUpdate {
     }
     if ($LASTEXITCODE -ne 0) { return $false }
     $null = & git -C $repo clean -fd --quiet 2>&1
+    foreach ($patchName in @("quest-committed.patch","quest-working.patch")) {
+        $patchFile = Join-Path $backup $patchName
+        if ((Test-Path -LiteralPath $patchFile -PathType Leaf) -and ((Get-Item -LiteralPath $patchFile).Length -gt 0)) {
+            $null = & git -C $repo apply --3way --whitespace=nowarn $patchFile 2>&1
+        }
+    }
+    $conflicts = @(& git -C $repo diff --name-only --diff-filter=U 2>$null)
+    foreach ($rel in $conflicts) {
+        if (-not $rel) { continue }
+        if ($rel -like "config/betterquesting/DefaultQuests*" -or $rel -like "config/betterquesting/resources*") {
+            $sub = $rel.Substring("config/betterquesting/".Length).Replace("/", "\")
+            $localFile = Join-Path $localQuest $sub
+            $dst = Join-Path $repo $rel
+            if (Test-Path -LiteralPath $localFile -PathType Leaf) {
+                $parent = Split-Path -Parent $dst
+                if ($parent -and -not (Test-Path -LiteralPath $parent)) { New-Item -ItemType Directory -Force -Path $parent | Out-Null }
+                Copy-Item -LiteralPath $localFile -Destination $dst -Force
+                $null = & git -C $repo add -- $rel 2>&1
+                $null = & git -C $repo reset -q HEAD -- $rel 2>&1
+            }
+        }
+    }
+    $null = & git -C $repo reset -q 2>&1
     foreach ($rel in $untracked) {
         if (-not $rel) { continue }
         $backupFile = Join-Path $untrackedDir $rel

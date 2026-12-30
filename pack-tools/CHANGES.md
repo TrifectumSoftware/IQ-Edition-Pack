@@ -83,3 +83,4 @@
 - Update IQQuesting build 3.8.86-GTNH-master.10+3f08617998
 - Update IQQuesting build 3.8.86-GTNH-master.11+733f07ba53
 - Dev launcher auto-update now recovers from conflicting local changes/commits by backing up patch, untracked files, local commit branch and options.txt to `.dev-update-backups/` and resetting pack files to origin/main (worlds/screenshots untouched), then refreshes root launch/update scripts from the repo.
+- Auto-update recovery now reapplies local quest changes under config/betterquesting/DefaultQuests, resources and DefaultQuests.json.gz via 3-way apply, keeps conflict files with the local version, and leaves other pack files updated.

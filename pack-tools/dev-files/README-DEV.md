@@ -54,8 +54,11 @@ Each launch checks `origin/main` (the GitHub repo) and fast-forwards the
 update, the launcher automatically backs them up to `.dev-update-backups/`
 (including a patch, any untracked files, a backup branch for local commits, and
 `options.txt`), keeps worlds/screenshots untouched, and resets pack files to the
-latest commit. The launcher scripts also refresh themselves from
-`minecraft/pack-tools/dev-files` after updates.
+latest commit. Local quest edits under `config/betterquesting/DefaultQuests`,
+`resources`, and `DefaultQuests*.json*` are reapplied with a 3-way merge; on a
+same-file conflict the local version wins and the backup copy stays in
+`.dev-update-backups/<timestamp>/`. The launcher scripts also refresh themselves
+from `minecraft/pack-tools/dev-files` after updates.
 
 Manual update scripts in the workspace root:
 

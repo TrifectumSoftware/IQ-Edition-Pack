@@ -43,11 +43,50 @@ repair_pack_update() {
     mkdir -p "$(dirname "$dst")"
     cp "$src" "$dst" 2>/dev/null || true
   done < <(git -C "$repo" ls-files -z --others --exclude-standard 2>/dev/null)
+  local local_quest="$backup/local-quest"
+  mkdir -p "$local_quest"
+  for qname in DefaultQuests resources DefaultQuests.json.gz DefaultQuests.json; do
+    if [ -e "$repo/config/betterquesting/$qname" ]; then
+      cp -a "$repo/config/betterquesting/$qname" "$local_quest/" 2>/dev/null || true
+    fi
+  done
+  local quest_paths=(
+    "config/betterquesting/DefaultQuests"
+    "config/betterquesting/resources"
+    "config/betterquesting/DefaultQuests.json.gz"
+    "config/betterquesting/DefaultQuests.json"
+  )
+  local mb
+  mb="$(git -C "$repo" merge-base HEAD FETCH_HEAD 2>/dev/null || true)"
+  if [ -n "$mb" ] && [ "$mb" != "$old_head" ]; then
+    git -C "$repo" diff --binary "$mb..HEAD" -- "${quest_paths[@]}" > "$backup/quest-committed.patch" 2>/dev/null || true
+  fi
+  git -C "$repo" diff --binary HEAD -- "${quest_paths[@]}" > "$backup/quest-working.patch" 2>/dev/null || true
   if ! git -C "$repo" reset --hard --quiet FETCH_HEAD 2>/dev/null; then
     git -C "$repo" clean -fd --quiet 2>/dev/null || true
     git -C "$repo" reset --hard --quiet FETCH_HEAD 2>/dev/null || return 1
   fi
   git -C "$repo" clean -fd --quiet 2>/dev/null || true
+  for patch_name in quest-committed.patch quest-working.patch; do
+    if [ -s "$backup/$patch_name" ]; then
+      git -C "$repo" apply --3way --whitespace=nowarn "$backup/$patch_name" 2>/dev/null || true
+    fi
+  done
+  while IFS= read -r rel; do
+    [ -n "$rel" ] || continue
+    case "$rel" in
+      config/betterquesting/DefaultQuests*|config/betterquesting/resources*)
+        sub="${rel#config/betterquesting/}"
+        if [ -f "$local_quest/$sub" ]; then
+          mkdir -p "$(dirname "$repo/$rel")"
+          cp "$local_quest/$sub" "$repo/$rel" 2>/dev/null || true
+          git -C "$repo" add -- "$rel" 2>/dev/null || true
+          git -C "$repo" reset -q HEAD -- "$rel" 2>/dev/null || true
+        fi
+        ;;
+    esac
+  done < <(git -C "$repo" diff --name-only --diff-filter=U 2>/dev/null)
+  git -C "$repo" reset -q 2>/dev/null || true
   while IFS= read -r -d '' rel; do
     [ -n "$rel" ] || continue
     local src="$backup/untracked/$rel" dst="$repo/$rel"
