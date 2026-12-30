@@ -50,9 +50,12 @@ is empty); the client never loads straight into a world.
 ## Auto-update (remote)
 
 Each launch checks `origin/main` (the GitHub repo) and fast-forwards the
-`minecraft/` git repo when possible. Non-conflicting local edits are kept; if
-an update conflicts with local edits it is skipped and a message tells you to
-run the updater.
+`minecraft/` git repo when possible. If local edits or commits conflict with an
+update, the launcher automatically backs them up to `.dev-update-backups/`
+(including a patch, any untracked files, a backup branch for local commits, and
+`options.txt`), keeps worlds/screenshots untouched, and resets pack files to the
+latest commit. The launcher scripts also refresh themselves from
+`minecraft/pack-tools/dev-files` after updates.
 
 Manual update scripts in the workspace root:
 

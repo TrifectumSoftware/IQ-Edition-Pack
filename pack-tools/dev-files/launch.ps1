@@ -13,6 +13,77 @@ function Write-Log([string]$Message) {
     Write-Host "[IQ-Dev] $Message"
 }
 
+function Sync-LauncherFiles {
+    $dev = Join-Path $Base "minecraft\pack-tools\dev-files"
+    if (-not (Test-Path -LiteralPath $dev -PathType Container)) { return }
+    foreach ($name in @("launch.ps1","launch.sh","launch.bat","update.ps1","update.sh","update.bat","README-DEV.md")) {
+        $src = Join-Path $dev $name
+        if (-not (Test-Path -LiteralPath $src -PathType Leaf)) { continue }
+        $dst = Join-Path $Base $name
+        try {
+            $need = $true
+            if (Test-Path -LiteralPath $dst -PathType Leaf) {
+                $need = ((Get-FileHash -Algorithm SHA256 -LiteralPath $src).Hash -ne (Get-FileHash -Algorithm SHA256 -LiteralPath $dst).Hash)
+            }
+            if ($need) { Copy-Item -LiteralPath $src -Destination $dst -Force -ErrorAction Stop }
+        } catch { }
+    }
+}
+
+function Repair-PackUpdate {
+    $repo = Join-Path $Base "minecraft"
+    $stamp = Get-Date -Format "yyyyMMdd-HHmmss"
+    $backup = Join-Path $Base ".dev-update-backups\$stamp"
+    $untrackedDir = Join-Path $backup "untracked"
+    New-Item -ItemType Directory -Force -Path $untrackedDir | Out-Null
+    $utf8 = New-Object System.Text.UTF8Encoding($false)
+    $diff = (& git -C $repo diff HEAD --binary 2>$null | Out-String)
+    [System.IO.File]::WriteAllText((Join-Path $backup "local.patch"), $diff, $utf8)
+    $status = (& git -C $repo status --porcelain 2>$null | Out-String)
+    [System.IO.File]::WriteAllText((Join-Path $backup "status.txt"), $status, $utf8)
+    $oldHead = (& git -C $repo rev-parse HEAD 2>$null | Out-String).Trim()
+    if ($oldHead) { $null = & git -C $repo branch -f "update-backup-$stamp" $oldHead 2>&1 }
+    $optionsFile = Join-Path $repo "options.txt"
+    if (Test-Path -LiteralPath $optionsFile -PathType Leaf) {
+        Copy-Item -LiteralPath $optionsFile -Destination (Join-Path $backup "options.txt") -Force
+    }
+    $untracked = @(& git -C $repo ls-files --others --exclude-standard 2>$null)
+    foreach ($rel in $untracked) {
+        if (-not $rel) { continue }
+        $src = Join-Path $repo $rel
+        $dst = Join-Path $untrackedDir $rel
+        if (Test-Path -LiteralPath $src -PathType Leaf) {
+            $parent = Split-Path -Parent $dst
+            if ($parent -and -not (Test-Path -LiteralPath $parent)) { New-Item -ItemType Directory -Force -Path $parent | Out-Null }
+            try { Copy-Item -LiteralPath $src -Destination $dst -Force } catch { }
+        }
+    }
+    $null = & git -C $repo reset --hard --quiet FETCH_HEAD 2>&1
+    if ($LASTEXITCODE -ne 0) {
+        $null = & git -C $repo clean -fd --quiet 2>&1
+        $null = & git -C $repo reset --hard --quiet FETCH_HEAD 2>&1
+    }
+    if ($LASTEXITCODE -ne 0) { return $false }
+    $null = & git -C $repo clean -fd --quiet 2>&1
+    foreach ($rel in $untracked) {
+        if (-not $rel) { continue }
+        $backupFile = Join-Path $untrackedDir $rel
+        if (-not (Test-Path -LiteralPath $backupFile -PathType Leaf)) { continue }
+        $null = & git -C $repo ls-files --error-unmatch -- $rel 2>$null
+        if ($LASTEXITCODE -ne 0) {
+            $dst = Join-Path $repo $rel
+            $parent = Split-Path -Parent $dst
+            if ($parent -and -not (Test-Path -LiteralPath $parent)) { New-Item -ItemType Directory -Force -Path $parent | Out-Null }
+            try { Copy-Item -LiteralPath $backupFile -Destination $dst -Force } catch { }
+        }
+    }
+    $backupOptions = Join-Path $backup "options.txt"
+    if (Test-Path -LiteralPath $backupOptions -PathType Leaf) {
+        try { Copy-Item -LiteralPath $backupOptions -Destination $optionsFile -Force } catch { }
+    }
+    return $true
+}
+
 function Update-Pack {
     if ($env:DEV_AUTO_UPDATE -eq "0") { return }
     $repo = Join-Path $Base "minecraft"
@@ -38,6 +109,7 @@ function Update-Pack {
         if (-not $newSha -or $oldSha -eq $newSha) {
             $desc = (& git -C $repo log -1 --format="%h %s" 2>$null | Out-String).Trim()
             Write-Log "Pack is up to date ($desc)."
+            Sync-LauncherFiles
             return
         }
         $null = & git -C $repo merge --ff-only --quiet FETCH_HEAD 2>&1
@@ -45,8 +117,15 @@ function Update-Pack {
             $desc = (& git -C $repo log -1 --format="%h %s" 2>$null | Out-String).Trim()
             Write-Log "Updated pack to $desc."
         } else {
-            Write-Log "Update available, but local changes conflict; skipping auto-update. Run .\update.ps1 -Force to update and back up your changes."
+            Write-Log "Local changes or commits conflict with the update; backing them up and resetting pack files to latest..."
+            if (Repair-PackUpdate) {
+                $desc = (& git -C $repo log -1 --format="%h %s" 2>$null | Out-String).Trim()
+                Write-Log "Recovered pack to $desc (worlds and screenshots untouched; backup in .dev-update-backups)."
+            } else {
+                Write-Log "Automatic update recovery failed; see .dev-update-backups for your local changes."
+            }
         }
+        Sync-LauncherFiles
     } finally {
         $ErrorActionPreference = $prevEap
         if ($null -eq $prevPrompt) { Remove-Item Env:GIT_TERMINAL_PROMPT -ErrorAction SilentlyContinue } else { $env:GIT_TERMINAL_PROMPT = $prevPrompt }

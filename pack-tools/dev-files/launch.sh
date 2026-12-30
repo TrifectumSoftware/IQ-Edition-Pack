@@ -13,6 +13,54 @@ PLAYER_NAME="${DEV_USERNAME:-Dev}"
 log() { printf '[IQ-Dev] %s\n' "$*"; }
 die() { printf '[IQ-Dev] ERROR: %s\n' "$*" >&2; exit 1; }
 
+sync_launcher_files() {
+  local dev="$BASE/minecraft/pack-tools/dev-files"
+  [ -d "$dev" ] || return 0
+  local name
+  for name in launch.sh launch.ps1 launch.bat update.sh update.ps1 update.bat README-DEV.md; do
+    [ -f "$dev/$name" ] || continue
+    if ! cmp -s "$dev/$name" "$BASE/$name"; then
+      cp "$dev/$name" "$BASE/$name" 2>/dev/null || true
+      case "$name" in *.sh) chmod +x "$BASE/$name" 2>/dev/null || true ;; esac
+    fi
+  done
+}
+
+repair_pack_update() {
+  local repo="$1"
+  local stamp backup old_head rel
+  stamp="$(date +%Y%m%d-%H%M%S)"
+  backup="$BASE/.dev-update-backups/$stamp"
+  mkdir -p "$backup/untracked"
+  git -C "$repo" diff HEAD --binary > "$backup/local.patch" 2>/dev/null || true
+  git -C "$repo" status --porcelain > "$backup/status.txt" 2>/dev/null || true
+  old_head="$(git -C "$repo" rev-parse HEAD 2>/dev/null || true)"
+  [ -n "$old_head" ] && git -C "$repo" branch -f "update-backup-$stamp" "$old_head" 2>/dev/null || true
+  [ -f "$repo/options.txt" ] && cp "$repo/options.txt" "$backup/options.txt" 2>/dev/null || true
+  while IFS= read -r -d '' rel; do
+    [ -n "$rel" ] || continue
+    local src="$repo/$rel" dst="$backup/untracked/$rel"
+    mkdir -p "$(dirname "$dst")"
+    cp "$src" "$dst" 2>/dev/null || true
+  done < <(git -C "$repo" ls-files -z --others --exclude-standard 2>/dev/null)
+  if ! git -C "$repo" reset --hard --quiet FETCH_HEAD 2>/dev/null; then
+    git -C "$repo" clean -fd --quiet 2>/dev/null || true
+    git -C "$repo" reset --hard --quiet FETCH_HEAD 2>/dev/null || return 1
+  fi
+  git -C "$repo" clean -fd --quiet 2>/dev/null || true
+  while IFS= read -r -d '' rel; do
+    [ -n "$rel" ] || continue
+    local src="$backup/untracked/$rel" dst="$repo/$rel"
+    [ -f "$src" ] || continue
+    if ! git -C "$repo" ls-files --error-unmatch -- "$rel" >/dev/null 2>&1; then
+      mkdir -p "$(dirname "$dst")"
+      cp "$src" "$dst" 2>/dev/null || true
+    fi
+  done < <(cd "$backup/untracked" && find . -type f -print0 2>/dev/null | sed -z 's#^\./##')
+  [ -f "$backup/options.txt" ] && cp "$backup/options.txt" "$repo/options.txt" 2>/dev/null || true
+  return 0
+}
+
 auto_update_pack() {
   if [ "${DEV_AUTO_UPDATE:-1}" = "0" ]; then return 0; fi
   local repo="$BASE/minecraft"
@@ -31,13 +79,20 @@ auto_update_pack() {
   new_sha="$(git -C "$repo" rev-parse FETCH_HEAD 2>/dev/null || true)"
   if [ -z "$new_sha" ] || [ "$old_sha" = "$new_sha" ]; then
     log "Pack is up to date ($(git -C "$repo" log -1 --format='%h %s' 2>/dev/null || echo unknown))."
+    sync_launcher_files
     return 0
   fi
   if git -C "$repo" merge --ff-only --quiet FETCH_HEAD 2>/dev/null; then
     log "Updated pack to $(git -C "$repo" log -1 --format='%h %s')."
   else
-    log "Update available ($(git -C "$repo" log -1 --format='%h' "$new_sha" 2>/dev/null || echo "$new_sha")), but local changes conflict; skipping auto-update. Run ./update.sh --force to update and back up your changes."
+    log "Local changes or commits conflict with the update; backing them up and resetting pack files to latest..."
+    if repair_pack_update "$repo"; then
+      log "Recovered pack to $(git -C "$repo" log -1 --format='%h %s' 2>/dev/null || echo unknown) (worlds and screenshots untouched; backup in .dev-update-backups)."
+    else
+      log "Automatic update recovery failed; see .dev-update-backups for your local changes."
+    fi
   fi
+  sync_launcher_files
 }
 
 
