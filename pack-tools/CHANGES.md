@@ -80,3 +80,4 @@
 - Restore RTG as default new-world generator (`config/defaultworldgenerator.cfg` `World Generator=RTG`); added `IQPackSpawnFix-1.0.jar` which teleports Overworld players to the surface if they are at/below y=0.5 and repairs invalid spawnY, preventing void spawns/falls on RTG worlds.
 - GUI scale: launch maximized (fallback window 1280x720) and lower RightProperGUIScale MIN_SCALED_WIDTH/MIN_SCALED_HEIGHT to 256x180, GUI_SCALE_MAX 6.0. Root cause of "changing GUI scale does nothing": default 854x480 window capped effective scale at min(854/320, 480/240)=2.0, equal to default 2.0, so increasing it did nothing.
 - Update IQQuesting build 3.8.86-GTNH-master.8+6cbc960989
+- Update IQQuesting build 3.8.86-GTNH-master.10+3f08617998
