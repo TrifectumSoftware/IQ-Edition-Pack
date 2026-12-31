@@ -1,0 +1,11 @@
+[
+{
+  "modid": "iqguiscalecompat",
+  "name": "IQ GUI Scale Compat",
+  "description": "Syncs vanilla GUI scale changes from the video settings screen back to Right Proper GUI Scale.",
+  "version": "1.0",
+  "mcversion": "1.7.10",
+  "authorList": ["IQ Edition Pack"],
+  "dependencies": ["required-after:rightproperguiscale"]
+}
+]

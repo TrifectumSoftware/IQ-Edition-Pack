@@ -92,3 +92,4 @@
 - Update IQQuesting build 7198918
 - Update IQQuesting build a254d23
 - Update IQQuesting build 073ad21
+- GUI scale compatibility: added IQGuiScaleCompat-1.0.jar (source in pack-tools/gui-scale-compat) to sync direct GameSettings.guiScale changes from Angelica's Reese Sodium Options screen back into RightProperGUIScale; raised GUI_SCALE_MAX to 9.0 to cover the 4K video-settings slider range.
