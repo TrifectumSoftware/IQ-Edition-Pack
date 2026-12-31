@@ -86,3 +86,4 @@
 - Auto-update recovery now reapplies local quest changes under config/betterquesting/DefaultQuests, resources and DefaultQuests.json.gz via 3-way apply, keeps conflict files with the local version, and leaves other pack files updated.
 - Dev launcher auto-update falls back to downloading changed pack files directly from GitHub when git-lfs is missing or checkouts contain LFS pointers (real jars via media.githubusercontent.com), preserving local quest edits and options.txt.
 - Update IQQuesting build 733f07b
+- Update IQQuesting build 98f3d6f
