@@ -152,15 +152,7 @@
               },
     "other":  {
                   "background":  {
-                                     "image":  "",
-                                     "slideshow":  {
-                                                       "images":  [
-                                                                      "mainmenu:textures/slide1.png",
-                                                                      "mainmenu:textures/slide2.png"
-                                                                  ],
-                                                       "displayDuration":  200,
-                                                       "fadeDuration":  40
-                                                   }
+                                     "image":  "mainmenu:textures/terminalbg.png"
                                  }
               }
 }
