@@ -89,3 +89,4 @@
 - Update IQQuesting build 98f3d6f
 - GUI scale window fix follow-up: `OverrideWindow=true` so the instance's `LaunchMaximized=true` actually overrides Prism's global 854x480 window (Prism ignores instance window settings when OverrideWindow=false); workspace instance metadata synced.
 - Update IQQuesting build 556a7c4
+- Update IQQuesting build 7198918
