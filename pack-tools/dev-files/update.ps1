@@ -16,7 +16,8 @@ $PlayerPaths = @(
     "config/angelica-compat.cfg", "config/angelica-modules.cfg",
     "config/InGameInfoXML.cfg", "config/InGameInfoXML",
     "config/NEI/client.cfg", "config/NEI/guidfilters.cfg", "config/NEI/guicraftablesblacklist.cfg",
-    "config/Schematica.cfg", "config/betterquesting/questbook.cfg"
+    "config/Schematica.cfg", "config/betterquesting/questbook.cfg",
+    "journeymap/config"
 )
 $Backup = Join-Path $Base ".dev-update-player-backup"
 if (Test-Path -LiteralPath $Backup) { Remove-Item -LiteralPath $Backup -Recurse -Force -ErrorAction SilentlyContinue }
@@ -44,7 +45,7 @@ function Test-PackContentPath([string]$Rel) {
 
 function Snapshot-PlayerFiles {
     foreach ($rel in $PlayerPaths) { Copy-RelPath $Repo $Backup $rel }
-    foreach ($rel in @(& git -C $Repo diff --name-only HEAD -- config serverutilities 2>$null)) {
+    foreach ($rel in @(& git -C $Repo diff --name-only HEAD -- config journeymap serverutilities 2>$null)) {
         if (-not $rel) { continue }
         if (Test-PackContentPath $rel) { continue }
         Copy-RelPath $Repo $Backup $rel

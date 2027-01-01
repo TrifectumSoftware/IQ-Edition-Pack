@@ -19,6 +19,7 @@ PLAYER_PATHS=(
   "config/InGameInfoXML.cfg" "config/InGameInfoXML"
   "config/NEI/client.cfg" "config/NEI/guidfilters.cfg" "config/NEI/guicraftablesblacklist.cfg"
   "config/Schematica.cfg" "config/betterquesting/questbook.cfg"
+  "journeymap/config"
 )
 BACKUP="$(mktemp -d "${TMPDIR:-/tmp}/iq-player.XXXXXX")"
 trap 'rm -rf "$BACKUP"' EXIT
@@ -35,7 +36,7 @@ snapshot_player() {
     [ -e "$REPO/$rel" ] || continue
     mkdir -p "$BACKUP/$(dirname "$rel")"
     cp -a "$REPO/$rel" "$BACKUP/$rel"
-  done < <(git -C "$REPO" diff -z --name-only HEAD -- config serverutilities 2>/dev/null || true)
+  done < <(git -C "$REPO" diff -z --name-only HEAD -- config journeymap serverutilities 2>/dev/null || true)
 }
 restore_player() {
   local rel

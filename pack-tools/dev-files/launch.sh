@@ -23,6 +23,7 @@ PLAYER_PATHS=(
   "config/InGameInfoXML.cfg" "config/InGameInfoXML"
   "config/NEI/client.cfg" "config/NEI/guidfilters.cfg" "config/NEI/guicraftablesblacklist.cfg"
   "config/Schematica.cfg" "config/betterquesting/questbook.cfg"
+  "journeymap/config"
 )
 
 is_pack_content_path() {
@@ -35,7 +36,7 @@ is_pack_content_path() {
 is_player_path() {
   case "$1" in
     options.txt|optionsshaders.txt|optionsof.txt|optionsnf.txt|options_shaders.cfg|options_skinport.txt|localconfig.cfg|usernamecache.json|knownkeys.txt|settings.rtg|servers.dat) return 0 ;;
-    config/rightproperguiscale.cfg|config/angelica-options.json|config/angelica.cfg|config/angelica-compat.cfg|config/angelica-modules.cfg|config/InGameInfoXML.cfg|config/InGameInfoXML/*|config/NEI/client.cfg|config/NEI/guidfilters.cfg|config/NEI/guicraftablesblacklist.cfg|config/Schematica.cfg|config/betterquesting/questbook.cfg) return 0 ;;
+    config/rightproperguiscale.cfg|config/angelica-options.json|config/angelica.cfg|config/angelica-compat.cfg|config/angelica-modules.cfg|config/InGameInfoXML.cfg|config/InGameInfoXML/*|config/NEI/client.cfg|config/NEI/guidfilters.cfg|config/NEI/guicraftablesblacklist.cfg|config/Schematica.cfg|config/betterquesting/questbook.cfg|journeymap/config/*) return 0 ;;
   esac
   return 1
 }
@@ -54,7 +55,7 @@ snapshot_player_files() {
     [ -e "$repo/$rel" ] || continue
     mkdir -p "$dest/$(dirname "$rel")"
     cp -a "$repo/$rel" "$dest/$rel" 2>/dev/null || true
-  done < <(git -C "$repo" diff -z --name-only HEAD -- config serverutilities 2>/dev/null || true)
+  done < <(git -C "$repo" diff -z --name-only HEAD -- config journeymap serverutilities 2>/dev/null || true)
 }
 
 restore_player_files() {
@@ -231,7 +232,7 @@ manual_pack_update() {
   done < <(git -C "$repo" diff --name-only HEAD -- "${quest_paths[@]}" 2>/dev/null)
   while IFS= read -r rel; do
     [ -n "$rel" ] && local_modified["$rel"]=1
-  done < <(git -C "$repo" diff --name-only HEAD -- config serverutilities options.txt 2>/dev/null)
+  done < <(git -C "$repo" diff --name-only HEAD -- config journeymap serverutilities options.txt 2>/dev/null)
   while IFS=$'\t' read -r st rel; do
     [ -n "$rel" ] || continue
     st="${st:0:1}"
