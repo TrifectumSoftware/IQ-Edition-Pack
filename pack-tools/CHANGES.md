@@ -96,3 +96,4 @@
 - Update IQQuesting build 029857a
 - Update IQQuesting build 4234dc5
 - Preserve player options and player-specific configs across deploy/auto-update: deploy-to-prism no longer overwrites options.txt, client/GUI/NEI/Angelica/HUD/JourneyMap configs or player data; dev launch/update scripts keep options and locally modified player configs across ff merge, repair and direct updates.
+- Questing files under `config/betterquesting/DefaultQuests`, `resources` and `config/betterquesting.zip` are now gitignored/untracked; quest content is distributed by IQQuesting remote updates (`quests.trifectum.online`) so local quest edits no longer dirty or clash with pack git updates.

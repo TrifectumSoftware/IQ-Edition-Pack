@@ -131,3 +131,10 @@ pack-tools/__pycache__/
 !pack-tools/dev-files/update.bat
 config/betterquesting/remote_state.json
 config/betterquesting/.remote-*
+
+# Quest content is distributed by the IQQuesting remote quest system, not git.
+config/betterquesting/DefaultQuests/
+config/betterquesting/DefaultQuests.json
+config/betterquesting/DefaultQuests.json.gz
+config/betterquesting/resources/
+config/betterquesting.zip
