@@ -17,13 +17,13 @@
         "id:8": "minecraft:stick"
       },
       "countAsQuest:1": 1,
-      "desc:8": "§6§lHBM\u0027s Nuclear Tech Mod§r is a large, multi-faceted tech mod for Minecraft 1.7.10\nfocusing on everything from exploration, lore, technology, weaponry, nuclear science, and more.§l §6§lNTM: Space§r is a fork of the original mod by JameH2 adding Space travel, as well as some custom lore and new machines \u0026 mechanics, making you have to do interplanetary automation for fully automating resources.\n\nNow,§l §e§lIQ Edition§r§r §rwas originally a joke fork of NTM: Space started by Tam69 and iris-lgtm but it quickly gained more and more features, diverging from NTM: Space more and more over time.\n\n\nCurrently, it adds many new features, like§c Nether§r automation \u0026 biomes, An entirely new drug system and consumables rework,§d Magic and alchem§r§dy§r, a bunch of more machines and resources, and, hopefully, as it continues to be maintained, we shall see a large divergence from NTM Progression as a whole.\r\n\r\nThe goal of IQ Edition is to add things that the original NTM team would not want to focus on, or want in the upstream version of the mod, and hopefully feel different from base NTM.\n\nThat said, thanks for playing our fork, and i hope you\u0027ll enjoy this modpack I made :)\n\n\u0026q- Iris§r\n ",
+      "desc:8": "§6§lHBM's Nuclear Tech Mod§r is a large, multi-faceted tech mod for Minecraft 1.7.10\nfocusing on everything from exploration, lore, technology, weaponry, nuclear science, and more.§l §6§lNTM: Space§r is a fork of the original mod by JameH2 adding Space travel, as well as some custom lore and new machines & mechanics, making you have to do interplanetary automation for fully automating resources.\n\nNow,§l §e§lIQ Edition§r§r §rwas originally a joke fork of NTM: Space started by Tam69 and iris-lgtm but it quickly gained more and more features, diverging from NTM: Space more and more over time.\n\n\nCurrently, it adds many new features, like§c Nether§r automation & biomes, An entirely new drug system and consumables rework,§d Magic and alchem§r§dy§r, a bunch of more machines and resources, and, hopefully, as it continues to be maintained, we shall see a large divergence from NTM Progression as a whole.\r\n\r\nThe goal of IQ Edition is to add things that the original NTM team would not want to focus on, or want in the upstream version of the mod, and hopefully feel different from base NTM.\n\nThat said, thanks for playing our fork, and i hope you'll enjoy this modpack I made :)\n\n&q- Iris§r\n ",
       "globalShare:1": 0,
       "icon:10": {
         "Count:3": 1,
         "Damage:2": 0,
         "OreDict:8": "",
-        "id:8": "betterquesting:placeholder"
+        "id:8": "minecraft:book"
       },
       "isMain:1": 0,
       "isSilent:1": 0,

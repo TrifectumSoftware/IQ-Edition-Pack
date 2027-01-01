@@ -3,10 +3,6 @@
     "0:10": {
       "questIDHigh:4": -1422243574747938391,
       "questIDLow:4": -6328092474289209002
-    },
-    "1:10": {
-      "questIDHigh:4": 2396431188889192523,
-      "questIDLow:4": -7539627992169671114
     }
   },
   "properties:10": {
@@ -21,7 +17,7 @@
         "id:8": "minecraft:stick"
       },
       "countAsQuest:1": 1,
-      "desc:8": "Now that you have some §7Steel§r, it\u0027s time to press atleast 1 stack into plates... If you do so, i\u0027ll give you a handsome reward!\n\nThis practice of crafting seemingly unneeded components in bulk is called§6 Batch Crafting§r, and it saves a lot of running around later on, cause you will find you already have everything you need.\n\n",
+      "desc:8": "Now that you have some §7Steel§r, it's time to press atleast 1 stack into plates... If you do so, i'll give you a handsome reward!\n\nThis practice of crafting seemingly unneeded components in bulk is called§6 Batch Crafting§r, and it saves a lot of running around later on, cause you will find you already have everything you need.\n\n",
       "globalShare:1": 0,
       "icon:10": {
         "Count:3": 1,

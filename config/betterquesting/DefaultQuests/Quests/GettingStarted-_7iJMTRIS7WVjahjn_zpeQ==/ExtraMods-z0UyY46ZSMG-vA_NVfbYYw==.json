@@ -17,17 +17,13 @@
         "id:8": "minecraft:stick"
       },
       "countAsQuest:1": 1,
-      "desc:8": "The IQ Edition Official Pack contains many extra mods to help with an average player\u0027s progression. Some of these are:\n\n§6FindIt:§r Pressing T in the inventory allows you to locate items in chests.\n\n§6Backhand: §rAllows you to hold an item in your offhand, like Modern MC.\n\n§6Adventure Backpacks:§r Adds backpacks craftable and found in structures and chests, allowing you to store items as well as keep your tools ready.\n\n§6BetterQuesting:§r The mod which allows you to read this questbook! Invite your friends to your quest party (Party in the main menu of the questbook) to share QuestBook progression.[warn] NOTE: This may not work well on LAN servers or E4MC.[/warn]\n\n§6Inventory Sorting:§r Middle click or press the sort button to instantly sort your inventory.\n§6\nExtreme Sound Muffler:§r Lets you selectively muffle sounds in your surroundings.\n\n§6Gravestone:§r Saves all your items on death as a gravestone.\n\n§6ItemPhysic:§r Makes dropping items a bit more appealing visually and allows you to adjust the throwing distance of your items.\n\n§6Minemoticon:§r Adds emojis to minecraft text!\n\n§6SignPicture:§r Allows you to place urls on signs to load custom images.\n\n§6Schematica:§r Allows you to save, load, and build schematics for building.\n\n§6§6DuraDispla§yy:§f Shows your durability in the hotbar.\n",
+      "desc:8": "The IQ Edition Official Pack contains many extra mods to help with an average player's progression. Some of these are:\n\n§6FindIt:§r Pressing T in the inventory allows you to locate items in chests.\n\n§6Backhand: §rAllows you to hold an item in your offhand, like Modern MC.\n\n§6Adventure Backpacks:§r Adds backpacks craftable and found in structures and chests, allowing you to store items as well as keep your tools ready.\n\n§6BetterQuesting:§r The mod which allows you to read this questbook! Invite your friends to your quest party (Party in the main menu of the questbook) to share QuestBook progression.[warn] NOTE: This may not work well on LAN servers or E4MC.[/warn]\n\n§6Inventory Sorting:§r Middle click or press the sort button to instantly sort your inventory.\n§6\nExtreme Sound Muffler:§r Lets you selectively muffle sounds in your surroundings.\n\n§6Gravestone:§r Saves all your items on death as a gravestone.\n\n§6ItemPhysic:§r Makes dropping items a bit more appealing visually and allows you to adjust the throwing distance of your items.\n\n§6Minemoticon:§r Adds emojis to minecraft text!\n\n§6SignPicture:§r Allows you to place urls on signs to load custom images.\n\n§6Schematica:§r Allows you to save, load, and build schematics for building.\n\n§6§6DuraDispla§yy:§f Shows your durability in the hotbar.\n",
       "globalShare:1": 0,
       "icon:10": {
         "Count:3": 1,
         "Damage:2": 0,
         "OreDict:8": "",
-        "id:8": "betterquesting:placeholder",
-        "tag:10": {
-          "orig_id:8": "BiblioCraft:item.AtlasBook",
-          "orig_meta:3": 0
-        }
+        "id:8": "minecraft:chest"
       },
       "isMain:1": 0,
       "isSilent:1": 0,

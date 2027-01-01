@@ -17,7 +17,7 @@
         "id:8": "minecraft:stick"
       },
       "countAsQuest:1": 1,
-      "desc:8": "No Description",
+      "desc:8": "The §6Cyclotron§r is a particle accelerator that fires particle boxes at dusts and other inputs to transmute them into different elements, running up to three reactions side by side. It uses §bWater§r as coolant and outputs §bLow-Pressure Steam§r, while reactions that create §bAntimatter§r collect it in a separate internal tank. The machine has a large internal power buffer and a heavy HE draw, and it accepts §6Speed§r, §6Power§r and §6Effect§r upgrades to adjust its speed, power consumption and coolant use.",
       "globalShare:1": 0,
       "icon:10": {
         "Count:3": 1,

@@ -17,7 +17,7 @@
         "id:8": "minecraft:stick"
       },
       "countAsQuest:1": 1,
-      "desc:8": "No Description",
+      "desc:8": "The §6Coker Unit§r is a tall multiblock that turns heavy oils and refinery leftovers into solid coke and a fluid byproduct. It needs an external heat source directly underneath and draws heat at a quarter of the temperature difference per tick, up to a maximum internal heat of §e100,000§r. Its input tank accepts different refinery streams through a fluid identifier slot, with the matching byproduct collecting in the output tank, and the unit releases soot while it runs.",
       "globalShare:1": 0,
       "icon:10": {
         "Count:3": 1,

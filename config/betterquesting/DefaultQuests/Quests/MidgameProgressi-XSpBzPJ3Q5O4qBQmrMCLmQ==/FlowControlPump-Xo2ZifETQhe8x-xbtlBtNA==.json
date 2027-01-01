@@ -17,7 +17,7 @@
         "id:8": "minecraft:stick"
       },
       "countAsQuest:1": 1,
-      "desc:8": "No Description",
+      "desc:8": "The §6Flow Control Pump§r is an inline fluid device that moves liquid through a single buffer tank from one side to the other, letting you cap its throughput and set its pressure and connection priority. Its flow rate can be set between §e0§r and §e10,000 mB/t§r, and the pressure setting lets it push fluids into tanks or machines that require pressure. A redstone signal stops the pump from outputting, and the flow rate, pressure and priority are configured in its GUI.",
       "globalShare:1": 0,
       "icon:10": {
         "Count:3": 1,

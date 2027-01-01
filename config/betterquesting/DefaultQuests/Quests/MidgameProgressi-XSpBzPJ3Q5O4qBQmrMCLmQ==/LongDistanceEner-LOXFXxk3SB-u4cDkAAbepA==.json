@@ -17,7 +17,7 @@
         "id:8": "minecraft:stick"
       },
       "countAsQuest:1": 1,
-      "desc:8": "Once you have §6Refinery Power§r set up, they will often dwarf the existing power infrastructure you have at your main base. Hence, you will need to transport energy from your Refinery to your base.\n\nThis job of long-distance energy transport is done by the§e Large Energy Pylon.§r\nRead more about it in the initial questline, [quest]Earlygame Progression[/quest]. ",
+      "desc:8": "Once you have §6Refinery Power§r set up, they will often dwarf the existing power infrastructure you have at your main base. Hence, you will need to transport energy from your Refinery to your base.\n\nThis job of long-distance energy transport is done by the§e Large Energy Pylon.§r\nRead more about it in the [quest]Pylons[/quest] quest. ",
       "globalShare:1": 0,
       "icon:10": {
         "Count:3": 1,
@@ -28,7 +28,7 @@
       "isMain:1": 0,
       "isSilent:1": 0,
       "lockedProgress:1": 0,
-      "name:8": "Long Distance Energy Transport",
+      "name:8": "Refinery Energy Transport",
       "notification_duration:5": -1.0,
       "notification_effect:3": -1,
       "notification_fade_in:5": -1.0,

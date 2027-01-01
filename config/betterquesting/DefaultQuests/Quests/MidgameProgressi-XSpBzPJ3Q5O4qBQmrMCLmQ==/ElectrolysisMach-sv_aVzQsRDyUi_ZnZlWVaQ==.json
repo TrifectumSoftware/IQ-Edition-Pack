@@ -17,7 +17,7 @@
         "id:8": "minecraft:stick"
       },
       "countAsQuest:1": 1,
-      "desc:8": "The §6Electrolysis Machine§r is an electrical machine that allows you to electrolyse (or separate) fluids into their constituents as well as process various ore crystals.\n\nThe electrolysis machine has 2 functions: one for the separation of fluids and one for ore processing.\r\n\r\nIn the first mode, the machine will take in a compatible fluid and separate it into 2 other fluids.\r\n\r\nIn the second mode, It will process any Ore Crystal, allowing the maximum yield of the ore. There are 2 outputs for the molten main product (the outlet marked green) and the secondary (the one marked red), plus a byproduct kept in its item form (usually trace amounts of lithium). The outlets follow the same mechanics as the crucible\u0027s.\n\n\u0026qFun Fact§r: You can actually run both modes at once.",
+      "desc:8": "The §6Electrolysis Machine§r is an electrical machine that allows you to electrolyse (or separate) fluids into their constituents as well as process various ore crystals.\n\nThe electrolysis machine has 2 functions: one for the separation of fluids and one for ore processing.\r\n\r\nIn the first mode, the machine will take in a compatible fluid and separate it into 2 other fluids.\r\n\r\nIn the second mode, It will process any Ore Crystal, allowing the maximum yield of the ore. There are 2 outputs for the molten main product (the outlet marked green) and the secondary (the one marked red), plus a byproduct kept in its item form (usually trace amounts of lithium). The outlets follow the same mechanics as the crucible's.\n\n§6Fun Fact§r: You can actually run both modes at once.",
       "globalShare:1": 0,
       "icon:10": {
         "Count:3": 1,

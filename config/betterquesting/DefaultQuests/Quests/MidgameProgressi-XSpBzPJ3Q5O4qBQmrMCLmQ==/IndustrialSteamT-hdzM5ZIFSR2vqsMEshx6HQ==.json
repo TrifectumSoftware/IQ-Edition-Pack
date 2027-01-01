@@ -17,7 +17,7 @@
         "id:8": "minecraft:stick"
       },
       "countAsQuest:1": 1,
-      "desc:8": "No Description",
+      "desc:8": "The §6Industrial Steam Turbine§r is a large multiblock that converts steam into HE and passes the cooled steam out for a condenser loop. It consumes §e20%§r of the steam in its input tank each tick, and pulling the lever on its front cycles between §bSteam§r, §bDense Steam§r, §bSuper Dense Steam§r and §bUltra Dense Steam§r, resizing its tanks to match the selected tier. Higher-pressure steam carries more energy, and the turbine’s flywheel makes its output build up gradually instead of reaching full power immediately.",
       "globalShare:1": 0,
       "icon:10": {
         "Count:3": 1,

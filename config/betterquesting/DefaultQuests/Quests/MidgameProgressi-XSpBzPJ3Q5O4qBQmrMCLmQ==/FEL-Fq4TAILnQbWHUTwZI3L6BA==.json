@@ -17,7 +17,7 @@
         "id:8": "minecraft:stick"
       },
       "countAsQuest:1": 1,
-      "desc:8": "No Description",
+      "desc:8": "The §6FEL§r, or Free Electron Laser, is a multiblock that fires a laser beam from its front when switched on with a laser crystal loaded. The crystal’s wavelength determines which SILEX recipes the beam can drive and how much power it draws, with the stronger wavelengths costing more. The beam can pass through glass to reach a SILEX’s openings, burns through weak blocks in its path and stops at blast-resistant ones, and a single FEL can supply up to five SILEX machines placed at least five blocks away and spaced one block apart.",
       "globalShare:1": 0,
       "icon:10": {
         "Count:3": 1,

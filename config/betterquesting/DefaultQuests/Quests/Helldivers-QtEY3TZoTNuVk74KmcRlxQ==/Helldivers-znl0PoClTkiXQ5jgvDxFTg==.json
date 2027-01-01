@@ -12,13 +12,13 @@
         "id:8": "minecraft:stick"
       },
       "countAsQuest:1": 1,
-      "desc:8": "No Description",
+      "desc:8": "The §cNether§r in IQ Edition is more than a quick trip for quartz. It adds Nether biomes, §6Bloatwisps§r, stronger §cNether Glyphids§r and bedrock fluid veins such as §bSatan's Blood§r and §bArgent Bloatpus§r. This chapter covers the gear, resources and machinery needed to survive there and bring its materials back home.",
       "globalShare:1": 0,
       "icon:10": {
         "Count:3": 1,
         "Damage:2": 0,
         "OreDict:8": "",
-        "id:8": "minecraft:nether_star"
+        "id:8": "minecraft:netherrack"
       },
       "isMain:1": 0,
       "isSilent:1": 0,
@@ -52,5 +52,10 @@
   "questIDHigh:4": -3568693417919295928,
   "questIDLow:4": -7547020459544656562,
   "rewards:9": {},
-  "tasks:9": {}
+  "tasks:9": {
+    "0:10": {
+      "index:3": 0,
+      "taskID:8": "bq_standard:checkbox"
+    }
+  }
 }

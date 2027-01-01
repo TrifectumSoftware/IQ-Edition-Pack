@@ -17,7 +17,7 @@
         "id:8": "minecraft:stick"
       },
       "countAsQuest:1": 1,
-      "desc:8": "No Description",
+      "desc:8": "The §6Industrial Pipette§r is a helmet-only armor mod that stores up to §e16,000 mB§r of a single fluid, letting you move small amounts between tanks without laying pipe. With an empty hand, sneak-left-clicking a tank fills the pipette from the machine’s output tanks, while left-clicking without sneaking empties it into a tank that accepts that fluid. The current fluid and amount are shown on the HUD while the helmet is worn.",
       "globalShare:1": 0,
       "icon:10": {
         "Count:3": 1,
