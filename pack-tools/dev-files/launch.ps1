@@ -43,8 +43,7 @@ $PlayerPaths = @(
     "config/angelica-compat.cfg", "config/angelica-modules.cfg",
     "config/InGameInfoXML.cfg", "config/InGameInfoXML",
     "config/NEI/client.cfg", "config/NEI/guidfilters.cfg", "config/NEI/guicraftablesblacklist.cfg",
-    "config/Schematica.cfg", "config/betterquesting/questbook.cfg",
-    "journeymap/config"
+    "config/Schematica.cfg", "config/betterquesting/questbook.cfg"
 )
 
 function Test-PackContentPath([string]$Rel) {
@@ -54,7 +53,7 @@ function Test-PackContentPath([string]$Rel) {
 function Test-PlayerPath([string]$Rel) {
     if ($Rel -in @("options.txt","optionsshaders.txt","optionsof.txt","optionsnf.txt","options_shaders.cfg","options_skinport.txt","localconfig.cfg","usernamecache.json","knownkeys.txt","settings.rtg","servers.dat")) { return $true }
     if ($Rel -in @("config/rightproperguiscale.cfg","config/angelica-options.json","config/angelica.cfg","config/angelica-compat.cfg","config/angelica-modules.cfg","config/InGameInfoXML.cfg","config/NEI/client.cfg","config/NEI/guidfilters.cfg","config/NEI/guicraftablesblacklist.cfg","config/Schematica.cfg","config/betterquesting/questbook.cfg")) { return $true }
-    if ($Rel -like "config/InGameInfoXML/*" -or $Rel -like "journeymap/config/*") { return $true }
+    if ($Rel -like "config/InGameInfoXML/*") { return $true }
     return $false
 }
 
@@ -77,7 +76,7 @@ function Copy-RelPath([string]$SrcRoot, [string]$DstRoot, [string]$Rel) {
 function Snapshot-PlayerFiles([string]$Repo, [string]$Dest) {
     New-Item -ItemType Directory -Force -Path $Dest | Out-Null
     foreach ($rel in $PlayerPaths) { Copy-RelPath $Repo $Dest $rel }
-    foreach ($rel in @(& git -C $Repo diff --name-only HEAD -- config journeymap serverutilities 2>$null)) {
+    foreach ($rel in @(& git -C $Repo diff --name-only HEAD -- config serverutilities 2>$null)) {
         if (-not $rel) { continue }
         if (Test-PackContentPath $rel) { continue }
         Copy-RelPath $Repo $Dest $rel
@@ -278,7 +277,7 @@ function Manual-PackUpdate {
     foreach ($p in @(& git -C $Repo diff --name-only HEAD -- "config/betterquesting/DefaultQuests" "config/betterquesting/resources" "config/betterquesting/DefaultQuests.json.gz" "config/betterquesting/DefaultQuests.json" 2>$null)) {
         if ($p) { $null = $localModified.Add($p) }
     }
-    foreach ($p in @(& git -C $Repo diff --name-only HEAD -- config journeymap serverutilities options.txt 2>$null)) {
+    foreach ($p in @(& git -C $Repo diff --name-only HEAD -- config serverutilities options.txt 2>$null)) {
         if ($p) { $null = $localModified.Add($p) }
     }
     [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12

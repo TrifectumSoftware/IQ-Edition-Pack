@@ -9,7 +9,7 @@
     zip, import it into PrismLauncher, launch, then commit changes and push.
 
     Pure-runtime / local-only content is excluded: libraries/, natives/, saves,
-    backups, screenshots, logs, crash-reports, cachedImages, journeymap data,
+    backups, screenshots, logs, crash-reports, cachedImages, WayFarMap data,
     Xaero waypoints, mod runtime caches (falsepattern/, alexiil/).
 
 .PARAMETER InstanceDir
@@ -60,7 +60,7 @@ $instanceSkipDirs = @("natives")
 $mcSkipDirs = @(
     "backups", "cachedImages", "crash-reports",
     "logs", "saves", "screenshots", "shaderpacks", "texturepacks",
-    ".codegraph", ".omo", "falsepattern", "alexiil"
+    ".codegraph", ".omo", "falsepattern", "alexiil", "wayfarmap"
 )
 if ($NoGit) { $mcSkipDirs += ".git" }
 
@@ -73,13 +73,6 @@ function Test-ShouldSkip {
     }
     foreach ($d in $mcSkipDirs) {
         if ($relPath -eq "minecraft/$d" -or $relPath.StartsWith("minecraft/$d/")) { return $true }
-    }
-    # journeymap: keep only config/ (theme/settings); drop per-world data, icon cache, etc.
-    if ($relPath -like "minecraft/journeymap*") {
-        if ($relPath -like "minecraft/journeymap/config/*" -or $relPath -eq "minecraft/journeymap/config") {
-            return $false
-        }
-        return $true
     }
     foreach ($p in $fileSkipPatterns) {
         if ([System.IO.Path]::GetFileName($relPath) -like $p) { return $true }

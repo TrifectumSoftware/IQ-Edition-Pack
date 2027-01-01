@@ -126,7 +126,6 @@ Meta-Tip! You can see the list of loading screen tips in the config
 Hahahaha, coin quests go brrrrrrr
 If you're making a Project Red system, make sure to use a wall of drawers!
 How many circuits have you crafted in your life?
-JOURNEYMAP: PRESS[J]
 Not by Vazkii
 sqrt(-1) loves you!
 (MultiMC > Curse) && (Technic > Curse): true
