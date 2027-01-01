@@ -13,6 +13,70 @@ PLAYER_NAME="${DEV_USERNAME:-Dev}"
 log() { printf '[IQ-Dev] %s\n' "$*"; }
 die() { printf '[IQ-Dev] ERROR: %s\n' "$*" >&2; exit 1; }
 
+PLAYER_PATHS=(
+  "options.txt" "optionsshaders.txt" "optionsof.txt" "optionsnf.txt"
+  "options_shaders.cfg" "options_skinport.txt"
+  "localconfig.cfg" "usernamecache.json" "knownkeys.txt" "settings.rtg" "servers.dat"
+  "config/rightproperguiscale.cfg"
+  "config/angelica-options.json" "config/angelica.cfg"
+  "config/angelica-compat.cfg" "config/angelica-modules.cfg"
+  "config/InGameInfoXML.cfg" "config/InGameInfoXML"
+  "config/NEI/client.cfg" "config/NEI/guidfilters.cfg" "config/NEI/guicraftablesblacklist.cfg"
+  "config/Schematica.cfg" "config/betterquesting/questbook.cfg"
+  "journeymap/config"
+)
+
+is_pack_content_path() {
+  case "$1" in
+    config/betterquesting/*|config/hbmConfig/*|config/hbmRecipes/*|config/mod-director/*|config/txloader/*) return 0 ;;
+    *) return 1 ;;
+  esac
+}
+
+is_player_path() {
+  case "$1" in
+    options.txt|optionsshaders.txt|optionsof.txt|optionsnf.txt|options_shaders.cfg|options_skinport.txt|localconfig.cfg|usernamecache.json|knownkeys.txt|settings.rtg|servers.dat) return 0 ;;
+    config/rightproperguiscale.cfg|config/angelica-options.json|config/angelica.cfg|config/angelica-compat.cfg|config/angelica-modules.cfg|config/InGameInfoXML.cfg|config/InGameInfoXML/*|config/NEI/client.cfg|config/NEI/guidfilters.cfg|config/NEI/guicraftablesblacklist.cfg|config/Schematica.cfg|config/betterquesting/questbook.cfg|journeymap/config/*) return 0 ;;
+  esac
+  return 1
+}
+
+snapshot_player_files() {
+  local repo="$1" dest="$2" rel
+  mkdir -p "$dest"
+  for rel in "${PLAYER_PATHS[@]}"; do
+    [ -e "$repo/$rel" ] || continue
+    mkdir -p "$dest/$(dirname "$rel")"
+    cp -a "$repo/$rel" "$dest/$rel" 2>/dev/null || true
+  done
+  while IFS= read -r -d '' rel; do
+    [ -n "$rel" ] || continue
+    if is_pack_content_path "$rel"; then continue; fi
+    [ -e "$repo/$rel" ] || continue
+    mkdir -p "$dest/$(dirname "$rel")"
+    cp -a "$repo/$rel" "$dest/$rel" 2>/dev/null || true
+  done < <(git -C "$repo" diff -z --name-only HEAD -- config journeymap serverutilities 2>/dev/null || true)
+}
+
+restore_player_files() {
+  local repo="$1" backup="$2" rel
+  [ -d "$backup" ] || return 0
+  for rel in "${PLAYER_PATHS[@]}"; do
+    [ -e "$backup/$rel" ] || continue
+    if [ -d "$backup/$rel" ] && [ ! -L "$backup/$rel" ]; then rm -rf "$repo/$rel"; else rm -f "$repo/$rel"; fi
+    mkdir -p "$repo/$(dirname "$rel")"
+    cp -a "$backup/$rel" "$repo/$rel" 2>/dev/null || true
+  done
+  while IFS= read -r -d '' rel; do
+    [ -n "$rel" ] || continue
+    if is_pack_content_path "$rel"; then continue; fi
+    [ -e "$backup/$rel" ] || continue
+    if [ -d "$backup/$rel" ] && [ ! -L "$backup/$rel" ]; then rm -rf "$repo/$rel"; else rm -f "$repo/$rel"; fi
+    mkdir -p "$repo/$(dirname "$rel")"
+    cp -a "$backup/$rel" "$repo/$rel" 2>/dev/null || true
+  done < <(cd "$backup" && find . -type f -print0 2>/dev/null | sed -z 's#^\./##')
+}
+
 sync_launcher_files() {
   local dev="$BASE/minecraft/pack-tools/dev-files"
   [ -d "$dev" ] || return 0
@@ -37,6 +101,7 @@ repair_pack_update() {
   old_head="$(git -C "$repo" rev-parse HEAD 2>/dev/null || true)"
   [ -n "$old_head" ] && git -C "$repo" branch -f "update-backup-$stamp" "$old_head" 2>/dev/null || true
   [ -f "$repo/options.txt" ] && cp "$repo/options.txt" "$backup/options.txt" 2>/dev/null || true
+  snapshot_player_files "$repo" "$backup/player"
   while IFS= read -r -d '' rel; do
     [ -n "$rel" ] || continue
     local src="$repo/$rel" dst="$backup/untracked/$rel"
@@ -96,6 +161,7 @@ repair_pack_update() {
       cp "$src" "$dst" 2>/dev/null || true
     fi
   done < <(cd "$backup/untracked" && find . -type f -print0 2>/dev/null | sed -z 's#^\./##')
+  restore_player_files "$repo" "$backup/player"
   [ -f "$backup/options.txt" ] && cp "$backup/options.txt" "$repo/options.txt" 2>/dev/null || true
   return 0
 }
@@ -138,6 +204,7 @@ manual_pack_update() {
   old_head="$(git -C "$repo" rev-parse HEAD 2>/dev/null || true)"
   [ -n "$old_head" ] && git -C "$repo" branch -f "update-backup-$stamp" "$old_head" 2>/dev/null || true
   [ -f "$repo/options.txt" ] && cp "$repo/options.txt" "$backup/options.txt" 2>/dev/null || true
+  snapshot_player_files "$repo" "$backup/player"
   while IFS= read -r -d '' rel; do
     [ -n "$rel" ] || continue
     mkdir -p "$(dirname "$untracked/$rel")"
@@ -163,6 +230,9 @@ manual_pack_update() {
   while IFS= read -r rel; do
     [ -n "$rel" ] && local_modified["$rel"]=1
   done < <(git -C "$repo" diff --name-only HEAD -- "${quest_paths[@]}" 2>/dev/null)
+  while IFS= read -r rel; do
+    [ -n "$rel" ] && local_modified["$rel"]=1
+  done < <(git -C "$repo" diff --name-only HEAD -- config journeymap serverutilities options.txt 2>/dev/null)
   while IFS=$'\t' read -r st rel; do
     [ -n "$rel" ] || continue
     st="${st:0:1}"
@@ -171,7 +241,8 @@ manual_pack_update() {
       config/betterquesting/DefaultQuests*|config/betterquesting/resources*|config/betterquesting/DefaultQuests.json.gz|config/betterquesting/DefaultQuests.json) is_quest=1 ;;
     esac
     if [ "$is_quest" = "1" ] && [ -n "${local_modified[$rel]:-}" ]; then continue; fi
-    [ "$rel" = "options.txt" ] && continue
+    if is_player_path "$rel"; then continue; fi
+    if [ -n "${local_modified[$rel]:-}" ]; then continue; fi
     dest="$repo/$rel"
     if [ "$st" = "D" ]; then
       rm -f "$dest" 2>/dev/null || true
@@ -199,6 +270,7 @@ manual_pack_update() {
     fi
     mv -f "$tmp" "$dest"
   done < <(git -C "$repo" diff --name-status --no-renames "$old" "$new" 2>/dev/null)
+  restore_player_files "$repo" "$backup/player"
   git -C "$repo" reset --mixed --quiet "$new" 2>/dev/null
 }
 
@@ -247,7 +319,13 @@ auto_update_pack() {
     sync_launcher_files
     return 0
   fi
+  local pbackup
+  pbackup="$(mktemp -d "${TMPDIR:-/tmp}/iq-player.XXXXXX" 2>/dev/null || echo "$BASE/.dev-update-player-tmp")"
+  rm -rf "$pbackup"; mkdir -p "$pbackup"
+  snapshot_player_files "$repo" "$pbackup"
   if git -C "$repo" merge --ff-only --quiet FETCH_HEAD 2>/dev/null; then
+    restore_player_files "$repo" "$pbackup"
+    rm -rf "$pbackup"
     if has_lfs_pointers "$repo" "$old_sha" "$new_sha"; then
       log "Pack files were checked out as git-lfs pointers; downloading real files directly..."
       if manual_pack_update "$repo" "$old_sha" "$new_sha"; then
@@ -259,6 +337,7 @@ auto_update_pack() {
       log "Updated pack to $(git -C "$repo" log -1 --format='%h %s')."
     fi
   else
+    rm -rf "$pbackup"
     log "Local changes or commits conflict with the update; backing them up and resetting pack files to latest..."
     if repair_pack_update "$repo"; then
       if has_lfs_pointers "$repo" "$old_sha" "$new_sha"; then

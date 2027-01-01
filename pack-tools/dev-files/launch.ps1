@@ -34,6 +34,70 @@ function Write-PatchFile([string]$Path, [string]$Text) {
     [System.IO.File]::WriteAllText($Path, $Text, (New-Object System.Text.UTF8Encoding($false)))
 }
 
+$PlayerPaths = @(
+    "options.txt", "optionsshaders.txt", "optionsof.txt", "optionsnf.txt",
+    "options_shaders.cfg", "options_skinport.txt",
+    "localconfig.cfg", "usernamecache.json", "knownkeys.txt", "settings.rtg", "servers.dat",
+    "config/rightproperguiscale.cfg",
+    "config/angelica-options.json", "config/angelica.cfg",
+    "config/angelica-compat.cfg", "config/angelica-modules.cfg",
+    "config/InGameInfoXML.cfg", "config/InGameInfoXML",
+    "config/NEI/client.cfg", "config/NEI/guidfilters.cfg", "config/NEI/guicraftablesblacklist.cfg",
+    "config/Schematica.cfg", "config/betterquesting/questbook.cfg",
+    "journeymap/config"
+)
+
+function Test-PackContentPath([string]$Rel) {
+    return ($Rel -like "config/betterquesting/*" -or $Rel -like "config/hbmConfig/*" -or $Rel -like "config/hbmRecipes/*" -or $Rel -like "config/mod-director/*" -or $Rel -like "config/txloader/*")
+}
+
+function Test-PlayerPath([string]$Rel) {
+    if ($Rel -in @("options.txt","optionsshaders.txt","optionsof.txt","optionsnf.txt","options_shaders.cfg","options_skinport.txt","localconfig.cfg","usernamecache.json","knownkeys.txt","settings.rtg","servers.dat")) { return $true }
+    if ($Rel -in @("config/rightproperguiscale.cfg","config/angelica-options.json","config/angelica.cfg","config/angelica-compat.cfg","config/angelica-modules.cfg","config/InGameInfoXML.cfg","config/NEI/client.cfg","config/NEI/guidfilters.cfg","config/NEI/guicraftablesblacklist.cfg","config/Schematica.cfg","config/betterquesting/questbook.cfg")) { return $true }
+    if ($Rel -like "config/InGameInfoXML/*" -or $Rel -like "journeymap/config/*") { return $true }
+    return $false
+}
+
+function Copy-RelPath([string]$SrcRoot, [string]$DstRoot, [string]$Rel) {
+    $src = Join-Path $SrcRoot ($Rel -replace '/', '\')
+    if (-not (Test-Path -LiteralPath $src)) { return }
+    $dst = Join-Path $DstRoot ($Rel -replace '/', '\')
+    $parent = Split-Path -Parent $dst
+    if ($parent -and -not (Test-Path -LiteralPath $parent)) { New-Item -ItemType Directory -Force -Path $parent | Out-Null }
+    try {
+        if (Test-Path -LiteralPath $src -PathType Container) {
+            if (Test-Path -LiteralPath $dst) { Remove-Item -LiteralPath $dst -Recurse -Force -ErrorAction SilentlyContinue }
+            Copy-Item -LiteralPath $src -Destination $dst -Recurse -Force -ErrorAction SilentlyContinue
+        } else {
+            Copy-Item -LiteralPath $src -Destination $dst -Force -ErrorAction SilentlyContinue
+        }
+    } catch { }
+}
+
+function Snapshot-PlayerFiles([string]$Repo, [string]$Dest) {
+    New-Item -ItemType Directory -Force -Path $Dest | Out-Null
+    foreach ($rel in $PlayerPaths) { Copy-RelPath $Repo $Dest $rel }
+    foreach ($rel in @(& git -C $Repo diff --name-only HEAD -- config journeymap serverutilities 2>$null)) {
+        if (-not $rel) { continue }
+        if (Test-PackContentPath $rel) { continue }
+        Copy-RelPath $Repo $Dest $rel
+    }
+}
+
+function Restore-PlayerFiles([string]$Repo, [string]$Backup) {
+    if (-not (Test-Path -LiteralPath $Backup -PathType Container)) { return }
+    foreach ($rel in $PlayerPaths) {
+        $src = Join-Path $Backup ($rel -replace '/', '\')
+        if (-not (Test-Path -LiteralPath $src)) { continue }
+        Copy-RelPath $Backup $Repo $rel
+    }
+    Get-ChildItem -LiteralPath $Backup -Recurse -File -ErrorAction SilentlyContinue | ForEach-Object {
+        $rel = $_.FullName.Substring($Backup.Length).TrimStart('\', '/') -replace '\\', '/'
+        if (Test-PackContentPath $rel) { return }
+        Copy-RelPath $Backup $Repo $rel
+    }
+}
+
 function Get-QuestDiff([string]$Repo, [string]$RevSpec) {
     $paths = @(
         "config/betterquesting/DefaultQuests",
@@ -65,6 +129,7 @@ function Repair-PackUpdate {
     if (Test-Path -LiteralPath $optionsFile -PathType Leaf) {
         Copy-Item -LiteralPath $optionsFile -Destination (Join-Path $backup "options.txt") -Force
     }
+    Snapshot-PlayerFiles $repo (Join-Path $backup "player")
     $untracked = @(& git -C $repo ls-files --others --exclude-standard 2>$null)
     foreach ($rel in $untracked) {
         if (-not $rel) { continue }
@@ -137,6 +202,7 @@ function Repair-PackUpdate {
             try { Copy-Item -LiteralPath $backupFile -Destination $dst -Force } catch { }
         }
     }
+    Restore-PlayerFiles $repo (Join-Path $backup "player")
     $backupOptions = Join-Path $backup "options.txt"
     if (Test-Path -LiteralPath $backupOptions -PathType Leaf) {
         try { Copy-Item -LiteralPath $backupOptions -Destination $optionsFile -Force } catch { }
@@ -177,6 +243,7 @@ function Manual-PackUpdate {
     if (Test-Path -LiteralPath $optionsFile -PathType Leaf) {
         Copy-Item -LiteralPath $optionsFile -Destination (Join-Path $backup "options.txt") -Force
     }
+    Snapshot-PlayerFiles $Repo (Join-Path $backup "player")
     $untracked = @(& git -C $Repo ls-files --others --exclude-standard 2>$null)
     foreach ($rel in $untracked) {
         if (-not $rel) { continue }
@@ -211,6 +278,9 @@ function Manual-PackUpdate {
     foreach ($p in @(& git -C $Repo diff --name-only HEAD -- "config/betterquesting/DefaultQuests" "config/betterquesting/resources" "config/betterquesting/DefaultQuests.json.gz" "config/betterquesting/DefaultQuests.json" 2>$null)) {
         if ($p) { $null = $localModified.Add($p) }
     }
+    foreach ($p in @(& git -C $Repo diff --name-only HEAD -- config journeymap serverutilities options.txt 2>$null)) {
+        if ($p) { $null = $localModified.Add($p) }
+    }
     [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
     $prevProgress = $ProgressPreference
     $ProgressPreference = "SilentlyContinue"
@@ -226,7 +296,8 @@ function Manual-PackUpdate {
         foreach ($pref in $questPrefixes) { if ($rel.StartsWith($pref)) { $isQuest = $true } }
         if ($rel -eq "config/betterquesting/DefaultQuests.json.gz" -or $rel -eq "config/betterquesting/DefaultQuests.json") { $isQuest = $true }
         if ($isQuest -and $localModified.Contains($rel)) { continue }
-        if ($rel -eq "options.txt") { continue }
+        if (Test-PlayerPath $rel) { continue }
+        if ($localModified.Contains($rel)) { continue }
         $dest = Join-Path $Repo $rel
         if ($st -eq "D") {
             if (Test-Path -LiteralPath $dest -PathType Leaf) {
@@ -277,6 +348,7 @@ function Manual-PackUpdate {
     }
     $ProgressPreference = $prevProgress
     if ($failed) { return $false }
+    Restore-PlayerFiles $Repo (Join-Path $backup "player")
     $null = & git -C $Repo reset --mixed --quiet $NewSha 2>&1
     return ($LASTEXITCODE -eq 0)
 }
@@ -340,8 +412,13 @@ function Update-Pack {
             Sync-LauncherFiles
             return
         }
+        $pbackup = Join-Path $Base ".dev-update-player-tmp"
+        if (Test-Path -LiteralPath $pbackup) { Remove-Item -LiteralPath $pbackup -Recurse -Force -ErrorAction SilentlyContinue }
+        Snapshot-PlayerFiles $repo $pbackup
         $null = & git -C $repo merge --ff-only --quiet FETCH_HEAD 2>&1
         if ($LASTEXITCODE -eq 0) {
+            Restore-PlayerFiles $repo $pbackup
+            Remove-Item -LiteralPath $pbackup -Recurse -Force -ErrorAction SilentlyContinue
             $desc = (& git -C $repo log -1 --format="%h %s" 2>$null | Out-String).Trim()
             if (Test-PackLfsPointers $repo $oldSha $newSha) {
                 Write-Log "Pack files were checked out as git-lfs pointers; downloading real files directly..."
@@ -354,6 +431,7 @@ function Update-Pack {
                 Write-Log "Updated pack to $desc."
             }
         } else {
+            Remove-Item -LiteralPath $pbackup -Recurse -Force -ErrorAction SilentlyContinue
             Write-Log "Local changes or commits conflict with the update; backing them up and resetting pack files to latest..."
             if (Repair-PackUpdate) {
                 $desc = (& git -C $repo log -1 --format="%h %s" 2>$null | Out-String).Trim()
